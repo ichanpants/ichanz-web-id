@@ -11,7 +11,7 @@ export const T = {
     waDefault: 'Halo ichanz.web.id, saya mau konsultasi pembuatan website',
     hero: {
       eyebrow: 'Menerima proyek baru',
-      h1a: 'Website rapi yang siap dipakai jualan.',
+      h1a: 'Semua orang bisa punya website.',
       h1b: 'Mulai Rp 500 ribu.',
       sub: 'Website cepat dan responsif untuk UMKM, bisnis lokal, dan personal brand. Ngobrol langsung sama developernya — tanpa perantara, tanpa istilah ribet.',
       cta1: 'Konsultasi Gratis via WA',
@@ -107,7 +107,7 @@ export const T = {
     waDefault: 'Hi ichanz.web.id, I would like to talk about building a website',
     hero: {
       eyebrow: 'Taking new projects',
-      h1a: 'A clean website, ready to sell.',
+      h1a: 'Everyone can have a website.',
       h1b: 'From $30.',
       sub: 'Fast, responsive websites for small businesses, local brands and personal portfolios. Talk straight to the developer — no middlemen, no jargon.',
       cta1: 'Free consult on WhatsApp',

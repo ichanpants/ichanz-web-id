@@ -27,6 +27,28 @@ const MoonIcon = () => (
   </svg>
 )
 
+const WaveBg = ({ className = 'text-accent', lines = 9, opacity = 0.26 }) => {
+  const paths = Array.from({ length: lines }, (_, i) => {
+    const y = 40 + i * 34
+    const a = 26 + (i % 3) * 14
+    const ph = i * 37
+    return `M-100,${y} C ${150 + ph},${y - a} ${380 - ph / 2},${y + a} 640,${y} S ${1050 + ph / 2},${y - a} 1400,${y + a / 2}`
+  })
+  return (
+    <svg
+      aria-hidden="true"
+      className={`absolute inset-0 w-full h-full wave-mask pointer-events-none ${className}`}
+      viewBox="0 0 1300 400"
+      preserveAspectRatio="xMidYMid slice"
+      fill="none"
+    >
+      <g className="wave-drift" stroke="currentColor" strokeWidth="1.4" opacity={opacity}>
+        {paths.map((d, i) => <path key={i} d={d} />)}
+      </g>
+    </svg>
+  )
+}
+
 const Tag = ({ children, className = '' }) => (
   <span className={`inline-block font-mono text-[11px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-md ${className}`}>
     {children}
@@ -95,7 +117,8 @@ function Hero({ t }) {
   const h = t.hero
   return (
     <section id="top" className="relative overflow-hidden">
-      <div className="max-w-6xl mx-auto px-4 pt-10 pb-12 md:pt-16 md:pb-20 grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-center">
+      <WaveBg />
+      <div className="relative z-10 max-w-6xl mx-auto px-4 pt-10 pb-12 md:pt-16 md:pb-20 grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-center">
         <div>
           <p className="inline-flex items-center gap-2 font-mono text-xs font-bold text-muted">
             <span className="relative flex h-2.5 w-2.5">
@@ -106,7 +129,12 @@ function Hero({ t }) {
           </p>
           <h1 className="mt-4 text-[2rem] leading-[1.12] sm:text-5xl lg:text-[3.4rem] font-extrabold text-head tracking-tight">
             {h.h1a}{' '}
-            <span className="mark whitespace-nowrap">{h.h1b}</span>
+            <span className="relative whitespace-nowrap">
+              {h.h1b}
+              <svg className="absolute left-0 -bottom-2 w-full h-3 text-wa" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M2 8 C 22 1, 38 12, 58 6 S 98 1, 118 7 S 158 12, 198 4" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+              </svg>
+            </span>
           </h1>
           <p className="mt-5 text-base md:text-lg text-body leading-relaxed max-w-xl">{h.sub}</p>
 
@@ -152,7 +180,7 @@ function Hero({ t }) {
             <Tag className="absolute top-3 left-3 bg-navy text-white">{h.tag}</Tag>
           </div>
 
-          <div className="absolute -top-3 right-0 sm:-right-3 max-w-[58%] bg-card border border-line rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-[12px] sm:text-sm text-body shadow-lg floaty">
+          <div className="absolute -top-3 right-0 sm:-right-3 max-w-[58%] bg-card border border-line rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-[12px] sm:text-sm text-body shadow-lg floaty rotate-2">
             <span className="flex items-center gap-1.5 font-mono text-[10px] font-bold text-accent mb-1">
               <WaIcon className="w-3 h-3 text-wa" /> ichanz
             </span>
@@ -163,7 +191,7 @@ function Hero({ t }) {
             href="https://divianda.my.id"
             target="_blank"
             rel="noopener noreferrer"
-            className="absolute bottom-0 -left-1 sm:-left-5 w-[52%] rounded-xl overflow-hidden border border-line bg-card shadow-xl hover:-translate-y-1 transition-transform"
+            className="absolute bottom-0 -left-1 sm:-left-5 w-[52%] rounded-xl overflow-hidden border border-line bg-card shadow-xl -rotate-3 hover:rotate-0 hover:-translate-y-1 transition-transform"
             aria-label="divianda.my.id"
           >
             <div className="flex items-center gap-1.5 px-2.5 py-1.5 border-b border-line bg-alt">
@@ -326,8 +354,9 @@ function FAQ({ t }) {
 
 function CtaBanner({ t }) {
   return (
-    <section className="bg-navy py-14 md:py-20 border-t border-white/10">
-      <div className="max-w-3xl mx-auto px-4 text-center">
+    <section className="relative overflow-hidden bg-navy py-14 md:py-20 border-t border-white/10">
+      <WaveBg className="text-white" opacity={0.12} lines={8} />
+      <div className="relative z-10 max-w-3xl mx-auto px-4 text-center">
         <h2 className="text-2xl md:text-4xl font-extrabold text-white leading-tight">{t.cta.title}</h2>
         <p className="mt-3 text-base md:text-lg text-white/85">{t.cta.sub}</p>
         <a
