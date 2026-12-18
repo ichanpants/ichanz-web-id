@@ -41,6 +41,28 @@ const SectionHead = ({ label, title, desc }) => (
   </div>
 )
 
+function FlagID() {
+  return (
+    <svg viewBox="0 0 24 16" width="20" height="14" className="rounded-[2px] shrink-0" aria-hidden="true">
+      <rect width="24" height="8" fill="#E70011" />
+      <rect y="8" width="24" height="8" fill="#FFFFFF" />
+      <rect width="24" height="16" fill="none" stroke="#000" strokeOpacity=".15" />
+    </svg>
+  )
+}
+
+function FlagEN() {
+  return (
+    <svg viewBox="0 0 60 40" width="20" height="14" className="rounded-[2px] shrink-0" aria-hidden="true">
+      <rect width="60" height="40" fill="#012169" />
+      <path d="M0 0L60 40M60 0L0 40" stroke="#fff" strokeWidth="8" />
+      <path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" strokeWidth="3" />
+      <path d="M30 0V40M0 20H60" stroke="#fff" strokeWidth="13" />
+      <path d="M30 0V40M0 20H60" stroke="#C8102E" strokeWidth="8" />
+    </svg>
+  )
+}
+
 function Navbar({ t, lang, setLang, dark, setDark }) {
   const links = [
     [t.nav.work, '#portofolio'],
@@ -69,9 +91,13 @@ function Navbar({ t, lang, setLang, dark, setDark }) {
             aria-label={t.ui.lang}
             className="h-9 px-2.5 inline-flex items-center rounded-lg border border-line font-mono text-xs font-bold text-head hover:bg-alt transition-colors"
           >
-            <span className={lang === 'id' ? 'text-accent' : 'opacity-50'}>ID</span>
-            <span className="mx-1 opacity-40">/</span>
-            <span className={lang === 'en' ? 'text-accent' : 'opacity-50'}>EN</span>
+            <span className={'inline-flex items-center gap-1 ' + (lang === 'id' ? 'text-accent' : 'opacity-50 grayscale')}>
+              <FlagID /><span className="hidden min-[400px]:inline">ID</span>
+            </span>
+            <span className="mx-1.5 opacity-40">/</span>
+            <span className={'inline-flex items-center gap-1 ' + (lang === 'en' ? 'text-accent' : 'opacity-50 grayscale')}>
+              <FlagEN /><span className="hidden min-[400px]:inline">EN</span>
+            </span>
           </button>
           <button type="button" onClick={() => setDark(!dark)} aria-label={t.ui.theme} className={iconBtn}>
             {dark ? <SunIcon /> : <MoonIcon />}
@@ -350,20 +376,70 @@ function CtaBanner({ t }) {
   )
 }
 
-function Footer({ t }) {
+const SOCIALS = [
+  {
+    name: 'Instagram',
+    href: 'https://www.instagram.com/ichanpants',
+    path: 'M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z',
+  },
+  {
+    name: 'TikTok',
+    href: 'https://www.tiktok.com/@ichanpants',
+    path: 'M16.6 2h-3.2v13.1a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9a6.1 6.1 0 1 0 5.3 6V8.6a7.6 7.6 0 0 0 4.4 1.4V6.8A4.4 4.4 0 0 1 16.6 2Z',
+  },
+  {
+    name: 'Facebook',
+    href: 'https://www.facebook.com/ichanpants',
+    path: 'M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8A19 19 0 0 0 14.5 3.7c-2.6 0-4.3 1.600-4.3 4.500v2.500H7.400v3.300h2.800V22h3.300Z',
+  },
+]
+
+function useVisitors() {
+  const [n, setN] = useState(null)
+  useEffect(() => {
+    let alive = true
+    const counted = sessionStorage.getItem('counted') || location.hostname === 'localhost'
+    const url = 'https://abacus.jasoncameron.dev/' + (counted ? 'get' : 'hit') + '/ichanz.web.id/visits'
+    fetch(url)
+      .then((r) => r.json())
+      .then((d) => {
+        if (!counted) sessionStorage.setItem('counted', '1')
+        if (alive && typeof d.value === 'number') setN(d.value)
+      })
+      .catch(() => {})
+    return () => { alive = false }
+  }, [])
+  return n
+}
+
+function Footer({ t, lang }) {
+  const visitors = useVisitors()
   return (
     <footer className="bg-navy border-t border-white/10 text-white/80 text-sm">
-      <div className="max-w-6xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
+      <div className="max-w-6xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
         <p>{t.footer.copy}</p>
-        <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-1 font-semibold">
-          <a href="https://www.instagram.com/ichanz.web.id" target="_blank" rel="noopener noreferrer" className="hover:text-white">
-            Instagram @ichanz.web.id
-          </a>
-          <a href="https://www.tiktok.com/@ichanz.web.id" target="_blank" rel="noopener noreferrer" className="hover:text-white">
-            TikTok @ichanz.web.id
-          </a>
+        <div className="flex items-center gap-3">
+          {SOCIALS.map((s) => (
+            <a
+              key={s.name}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={s.name}
+              title={s.name}
+              className="h-10 w-10 inline-flex items-center justify-center rounded-full border border-white/20 text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d={s.path} /></svg>
+            </a>
+          ))}
         </div>
       </div>
+      {visitors !== null && (
+        <div className="border-t border-white/10 py-3 text-center font-mono text-xs text-white/60">
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-wa mr-2 align-middle" aria-hidden="true" />
+          {t.footer.visitors}: <span className="text-white font-bold">{visitors.toLocaleString(lang === 'id' ? 'id-ID' : 'en-US')}</span>
+        </div>
+      )}
     </footer>
   )
 }
@@ -417,7 +493,7 @@ export default function App() {
         <FAQ t={t} />
         <CtaBanner t={t} />
       </main>
-      <Footer t={t} />
+      <Footer t={t} lang={lang} />
       <FloatingWA t={t} />
     </div>
   )

@@ -94,7 +94,7 @@ export const T = {
       sub: 'Punya ide website atau butuh saran paket yang pas? Langsung chat sekarang.',
       btn: 'WhatsApp',
     },
-    footer: { copy: '© 2026 ichanz.web.id — Konsultasi Gratis • Responsif • Siap Online' },
+    footer: { copy: '© 2026 ichanz.web.id — Konsultasi Gratis • Responsif • Siap Online', visitors: 'Total pengunjung' },
     ui: { theme: 'Ganti tema', lang: 'Ganti bahasa', waLabel: 'Chat WhatsApp ichanz.web.id' },
   },
 
@@ -190,7 +190,7 @@ export const T = {
       sub: 'Got a website idea or need advice on the right plan? Message me now.',
       btn: 'WhatsApp',
     },
-    footer: { copy: '© 2026 ichanz.web.id — Free Consultation • Responsive • Live Online' },
+    footer: { copy: '© 2026 ichanz.web.id — Free Consultation • Responsive • Live Online', visitors: 'Total visitors' },
     ui: { theme: 'Toggle theme', lang: 'Switch language', waLabel: 'Chat with ichanz.web.id on WhatsApp' },
   },
 }
