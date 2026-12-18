@@ -27,28 +27,6 @@ const MoonIcon = () => (
   </svg>
 )
 
-const WaveBg = ({ className = 'text-accent', lines = 9, opacity = 0.26 }) => {
-  const paths = Array.from({ length: lines }, (_, i) => {
-    const y = 40 + i * 34
-    const a = 26 + (i % 3) * 14
-    const ph = i * 37
-    return `M-100,${y} C ${150 + ph},${y - a} ${380 - ph / 2},${y + a} 640,${y} S ${1050 + ph / 2},${y - a} 1400,${y + a / 2}`
-  })
-  return (
-    <svg
-      aria-hidden="true"
-      className={`absolute inset-0 w-full h-full wave-mask pointer-events-none ${className}`}
-      viewBox="0 0 1300 400"
-      preserveAspectRatio="xMidYMid slice"
-      fill="none"
-    >
-      <g className="wave-drift" stroke="currentColor" strokeWidth="1.4" opacity={opacity}>
-        {paths.map((d, i) => <path key={i} d={d} />)}
-      </g>
-    </svg>
-  )
-}
-
 const Tag = ({ children, className = '' }) => (
   <span className={`inline-block font-mono text-[11px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-md ${className}`}>
     {children}
@@ -117,7 +95,7 @@ function Hero({ t }) {
   const h = t.hero
   return (
     <section id="top" className="relative overflow-hidden">
-      <WaveBg />
+      <div className="hero-bg absolute inset-0 pointer-events-none" aria-hidden="true" />
       <div className="relative z-10 max-w-6xl mx-auto px-4 pt-10 pb-12 md:pt-16 md:pb-20 grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-center">
         <div>
           <p className="inline-flex items-center gap-2 font-mono text-xs font-bold text-muted">
@@ -355,7 +333,7 @@ function FAQ({ t }) {
 function CtaBanner({ t }) {
   return (
     <section className="relative overflow-hidden bg-navy py-14 md:py-20 border-t border-white/10">
-      <WaveBg className="text-white" opacity={0.12} lines={8} />
+      <div className="cta-bg absolute inset-0 pointer-events-none" aria-hidden="true" />
       <div className="relative z-10 max-w-3xl mx-auto px-4 text-center">
         <h2 className="text-2xl md:text-4xl font-extrabold text-white leading-tight">{t.cta.title}</h2>
         <p className="mt-3 text-base md:text-lg text-white/85">{t.cta.sub}</p>

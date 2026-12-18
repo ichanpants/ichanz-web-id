@@ -62,13 +62,26 @@ body { @apply font-sans text-body bg-page overflow-x-hidden antialiased; transit
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes drift { from { transform: translateX(-3%) } to { transform: translateX(3%) } }
-  .wave-drift { animation: drift 18s ease-in-out infinite alternate; }
   @keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
   .floaty { animation: floaty 5s ease-in-out infinite; }
 }
 
-.wave-mask {
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+.hero-bg {
+  background:
+    radial-gradient(55% 55% at 88% 8%, rgba(34, 113, 177, 0.26), transparent 70%),
+    radial-gradient(45% 45% at 4% 95%, rgba(37, 211, 102, 0.14), transparent 70%),
+    radial-gradient(40% 40% at 50% 0%, rgba(22, 58, 107, 0.10), transparent 70%),
+    linear-gradient(180deg, var(--c-alt) 0%, var(--c-page) 92%);
+}
+.dark .hero-bg {
+  background:
+    radial-gradient(55% 55% at 88% 8%, rgba(34, 113, 177, 0.45), transparent 70%),
+    radial-gradient(45% 45% at 4% 95%, rgba(37, 211, 102, 0.12), transparent 70%),
+    radial-gradient(40% 40% at 50% 0%, rgba(91, 168, 232, 0.12), transparent 70%),
+    linear-gradient(180deg, #0E1B30 0%, var(--c-page) 92%);
+}
+.cta-bg {
+  background:
+    radial-gradient(60% 90% at 100% 0%, rgba(34, 113, 177, 0.75), transparent 70%),
+    radial-gradient(40% 70% at 0% 100%, rgba(37, 211, 102, 0.18), transparent 70%);
 }
