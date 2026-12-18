@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #163A6B;
+  --color-tech: #2271B1;
+  --color-ice: #F0F6FC;
+  --color-wa: #25D366;
+  --color-wa-dark: #1DA851;
+  --color-ink: #1F2937;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { @apply font-sans text-ink bg-white overflow-x-hidden antialiased; }
