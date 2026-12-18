@@ -1,15 +1,67 @@
 @import "tailwindcss";
 
-@theme {
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --c-page: #ffffff;
+  --c-alt: #F0F6FC;
+  --c-card: #ffffff;
+  --c-head: #163A6B;
+  --c-body: #1F2937;
+  --c-muted: #4B5563;
+  --c-line: rgba(22, 58, 107, 0.14);
+  --c-accent: #2271B1;
+  --c-shadow: #163A6B;
+  --c-panel: #E9EFF8;
+}
+
+.dark {
+  --c-page: #0A1424;
+  --c-alt: #0E1B30;
+  --c-card: #13233D;
+  --c-head: #EAF2FC;
+  --c-body: #CBD6E6;
+  --c-muted: #93A4BC;
+  --c-line: rgba(255, 255, 255, 0.12);
+  --c-accent: #5BA8E8;
+  --c-shadow: #2271B1;
+  --c-panel: #E9EFF8;
+}
+
+@theme inline {
+  --color-page: var(--c-page);
+  --color-alt: var(--c-alt);
+  --color-card: var(--c-card);
+  --color-head: var(--c-head);
+  --color-body: var(--c-body);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-accent: var(--c-accent);
+  --color-panel: var(--c-panel);
   --color-navy: #163A6B;
   --color-tech: #2271B1;
   --color-ice: #F0F6FC;
   --color-wa: #25D366;
   --color-wa-dark: #1DA851;
-  --color-ink: #1F2937;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-body { @apply font-sans text-ink bg-white overflow-x-hidden antialiased; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; color-scheme: light; }
+html.dark { color-scheme: dark; }
+body { @apply font-sans text-body bg-page overflow-x-hidden antialiased; transition: background-color .2s, color .2s; }
+
+.hard-shadow { box-shadow: 6px 6px 0 0 var(--c-shadow); }
+.dot-grid {
+  background-image: radial-gradient(rgba(22, 58, 107, 0.18) 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+.mark {
+  background-image: linear-gradient(transparent 62%, rgba(37, 211, 102, 0.55) 62%);
+  padding: 0 .1em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+  .floaty { animation: floaty 5s ease-in-out infinite; }
+}

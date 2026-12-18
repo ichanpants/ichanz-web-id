@@ -1,0 +1,196 @@
+export const WA_NUMBER = '6281252777143'
+export const WA_DISPLAY = '081-252-777-143'
+
+export const T = {
+  id: {
+    meta: {
+      title: 'ichanz.web.id — Jasa Pembuatan Website Mulai Rp 500 Ribu',
+      desc: 'Jasa pembuatan website rapi, responsif, dan siap online mulai Rp 500 ribu (± USD 30) untuk UMKM, bisnis lokal, dan personal brand. Konsultasi gratis via WhatsApp.',
+    },
+    nav: { work: 'Portofolio', pricing: 'Harga', flow: 'Alur Kerja', faq: 'FAQ', chat: 'Chat WA' },
+    waDefault: 'Halo ichanz.web.id, saya mau konsultasi pembuatan website',
+    hero: {
+      eyebrow: 'Menerima proyek baru',
+      h1a: 'Website rapi yang siap dipakai jualan.',
+      h1b: 'Mulai Rp 500 ribu.',
+      sub: 'Website cepat dan responsif untuk UMKM, bisnis lokal, dan personal brand. Ngobrol langsung sama developernya — tanpa perantara, tanpa istilah ribet.',
+      cta1: 'Konsultasi Gratis via WA',
+      cta2: 'Lihat Portofolio',
+      trust: 'Proses Cepat • Desain Responsif • Siap Online',
+      bubble: 'Halo! Ceritain dulu usahamu, nanti kita cari bentuk website yang pas.',
+      mascotAlt: 'Maskot Ichan Mini Dev membawa laptop ichanz.web.id dan es kopi',
+      tag: 'MOBILE READY',
+      stats: [
+        ['3', 'website nyata sudah online'],
+        ['2–4', 'hari kerja, paket Starter'],
+        ['Rp 500rb', '≈ USD 30, harga mulai'],
+      ],
+    },
+    work: {
+      label: 'PORTOFOLIO',
+      title: 'Portofolio Website Nyata (Sudah Online)',
+      desc: 'Bukan sekadar contoh desain. Semua website di bawah ini sudah aktif dan bisa langsung kamu cek.',
+      cta: 'Cek Web',
+      alt: (d) => `Tampilan website ${d}`,
+      items: [
+        { label: 'Studio Interaktif', desc: 'Studio desain kebaya interaktif — 1 foto kain jadi preview desain & variasi model.' },
+        { label: 'Web App Edukasi', desc: 'Aplikasi belajar bahasa Inggris lengkap dengan fitur placement test online.' },
+        { label: 'Platform Simulasi', desc: 'Platform simulasi tes bahasa Inggris untuk latihan Listening, Structure, dan Reading.' },
+      ],
+    },
+    pricing: {
+      label: 'HARGA',
+      title: 'Harga Bersahabat, Sesuai Kebutuhan',
+      popular: 'POPULER',
+      forLabel: 'Cocok untuk:',
+      note: 'Kurs patokan: Rp 500.000 ≈ USD 30, sudah memperhitungkan biaya transfer antar-mata uang. Klien luar negeri: metode pembayaran dibahas lewat WhatsApp.',
+      plans: [
+        {
+          name: 'Starter', price: 'Mulai Rp 500.000', alt: '≈ USD 30',
+          for: 'UMKM, profil usaha, personal brand.',
+          features: ['Landing page 1 halaman', 'Desain responsif HP/laptop', 'Tombol arah ke WhatsApp', 'Revisi ringan'],
+          cta: 'Pilih Starter',
+          msg: 'Halo ichanz.web.id, saya tertarik paket Starter (mulai Rp 500.000 / USD 30). Boleh konsultasi?',
+        },
+        {
+          name: 'Bisnis', price: 'Custom', alt: 'Sesuai kebutuhan',
+          for: 'Bisnis yang butuh katalog atau banyak halaman.',
+          features: ['Multi-halaman', 'Katalog produk/layanan rapi', 'Optimasi dasar tampilan pencarian', 'Dukungan domain .id / .com'],
+          cta: 'Tanya Harga',
+          msg: 'Halo ichanz.web.id, saya mau tanya harga paket Bisnis.',
+        },
+        {
+          name: 'Web App', price: 'Custom', alt: 'Sesuai kebutuhan',
+          for: 'Sistem interaktif, kuis, simulasi, atau fitur khusus.',
+          features: ['Logika interaktif', 'Alur pengguna khusus', 'Integrasi API/database bila diperlukan'],
+          cta: 'Diskusikan Ide',
+          msg: 'Halo ichanz.web.id, saya punya ide web app dan mau diskusi.',
+        },
+      ],
+    },
+    flow: {
+      label: 'ALUR KERJA',
+      title: 'Alur Kerja yang Simpel',
+      steps: [
+        ['Chat Kebutuhan', 'Ceritakan usaha atau ide websitemu lewat WhatsApp.'],
+        ['Preview Demo', 'Kami buatkan link preview sementara agar bisa langsung dicek di HP.'],
+        ['Revisi Cepat', 'Rapikan teks, warna, atau foto sampai benar-benar pas.'],
+        ['Online & Siap Sebar', 'Domain aktif dan link siap dipasang di bio IG, TikTok, serta Google Maps.'],
+      ],
+    },
+    faq: {
+      label: 'FAQ',
+      title: 'Pertanyaan yang Sering Muncul',
+      items: [
+        ['Berapa lama proses pembuatannya?', 'Landing page Starter biasanya selesai dalam 2–4 hari kerja tergantung kelengkapan materi (teks & foto).'],
+        ['Apakah bisa revisi kalau ada yang kurang pas?', 'Bisa. Setiap proyek mendapat sesi revisi ringan sebelum website resmi dipublikasikan ke domain utama.'],
+        ['Apakah harga sudah termasuk domain dan hosting?', 'Biaya pembuatan terpisah dari perpanjangan domain tahunan (jika belum punya domain). Kami bantu pilihkan opsi yang paling hemat dan langsung dibantu setting sampai aktif.'],
+        ['Bagaimana sistem pembayarannya?', 'DP di awal untuk mulai pengerjaan, pelunasan setelah link preview sudah sesuai dan siap dihubungkan ke domain. Untuk klien luar negeri, metode pembayaran dibahas lewat WhatsApp.'],
+        ['Bisa dikerjakan untuk klien luar negeri?', 'Bisa. Komunikasi bisa dalam bahasa Inggris, dan harga Starter dipatok sekitar USD 30.'],
+      ],
+    },
+    cta: {
+      title: 'Tertarik? Yuk Ngobrol Dulu, Gratis!',
+      sub: 'Punya ide website atau butuh saran paket yang pas? Langsung chat sekarang.',
+      btn: 'WhatsApp',
+    },
+    footer: { copy: '© 2026 ichanz.web.id — Konsultasi Gratis • Responsif • Siap Online' },
+    ui: { theme: 'Ganti tema', lang: 'Ganti bahasa', waLabel: 'Chat WhatsApp ichanz.web.id' },
+  },
+
+  en: {
+    meta: {
+      title: 'ichanz.web.id — Affordable Website Design from $30',
+      desc: 'Clean, fast, responsive websites ready to go live, from about $30 (Rp 500,000) for small businesses, local brands and personal portfolios. Free consultation on WhatsApp.',
+    },
+    nav: { work: 'Work', pricing: 'Pricing', flow: 'Process', faq: 'FAQ', chat: 'Chat WA' },
+    waDefault: 'Hi ichanz.web.id, I would like to talk about building a website',
+    hero: {
+      eyebrow: 'Taking new projects',
+      h1a: 'A clean website, ready to sell.',
+      h1b: 'From $30.',
+      sub: 'Fast, responsive websites for small businesses, local brands and personal portfolios. Talk straight to the developer — no middlemen, no jargon.',
+      cta1: 'Free consult on WhatsApp',
+      cta2: 'See the work',
+      trust: 'Fast Turnaround • Responsive Design • Live Online',
+      bubble: 'Hi! Tell me about your business first, then we will find the right kind of website.',
+      mascotAlt: 'Ichan Mini Dev mascot holding an ichanz.web.id laptop and an iced coffee',
+      tag: 'MOBILE READY',
+      stats: [
+        ['3', 'real websites already live'],
+        ['2–4', 'working days, Starter plan'],
+        ['$30', '≈ Rp 500,000, starting price'],
+      ],
+    },
+    work: {
+      label: 'WORK',
+      title: 'Real Websites, Already Live',
+      desc: 'Not just design mockups. Every website below is live and you can check it yourself right now.',
+      cta: 'Visit site',
+      alt: (d) => `Screenshot of ${d}`,
+      items: [
+        { label: 'Interactive Studio', desc: 'An interactive kebaya design studio — one fabric photo becomes a design preview and model variations.' },
+        { label: 'Education Web App', desc: 'An English learning app complete with an online placement test.' },
+        { label: 'Simulation Platform', desc: 'An English test simulation platform for Listening, Structure and Reading practice.' },
+      ],
+    },
+    pricing: {
+      label: 'PRICING',
+      title: 'Friendly Prices, Fitted to Your Needs',
+      popular: 'POPULAR',
+      forLabel: 'Best for:',
+      note: 'Reference rate: Rp 500,000 ≈ USD 30, already accounting for cross-currency transfer fees. For international clients, payment methods are discussed on WhatsApp.',
+      plans: [
+        {
+          name: 'Starter', price: 'From $30', alt: '≈ Rp 500,000',
+          for: 'Small businesses, business profiles, personal brands.',
+          features: ['One-page landing page', 'Responsive on phone and laptop', 'Button straight to WhatsApp', 'Light revisions'],
+          cta: 'Choose Starter',
+          msg: 'Hi ichanz.web.id, I am interested in the Starter plan (from USD 30 / Rp 500,000). Can we talk?',
+        },
+        {
+          name: 'Business', price: 'Custom', alt: 'Quoted to your needs',
+          for: 'Businesses that need a catalog or several pages.',
+          features: ['Multi-page site', 'Clean product/service catalog', 'Basic search-appearance optimisation', '.id / .com domain support'],
+          cta: 'Ask for a Quote',
+          msg: 'Hi ichanz.web.id, I would like a quote for the Business plan.',
+        },
+        {
+          name: 'Web App', price: 'Custom', alt: 'Quoted to your needs',
+          for: 'Interactive systems, quizzes, simulations or custom features.',
+          features: ['Interactive logic', 'Custom user flows', 'API/database integration when needed'],
+          cta: 'Discuss Your Idea',
+          msg: 'Hi ichanz.web.id, I have a web app idea and would like to discuss it.',
+        },
+      ],
+    },
+    flow: {
+      label: 'PROCESS',
+      title: 'A Simple Process',
+      steps: [
+        ['Tell Me What You Need', 'Describe your business or website idea over WhatsApp.'],
+        ['Demo Preview', 'You get a temporary preview link you can check right on your phone.'],
+        ['Quick Revisions', 'Polish the text, colours or photos until it feels right.'],
+        ['Live & Ready to Share', 'Your domain goes live and the link is ready for your IG bio, TikTok and Google Maps.'],
+      ],
+    },
+    faq: {
+      label: 'FAQ',
+      title: 'Common Questions',
+      items: [
+        ['How long does it take?', 'A Starter landing page is usually done in 2–4 working days, depending on how complete your text and photos are.'],
+        ['Can I request revisions?', 'Yes. Every project includes a light revision round before the site is published to your main domain.'],
+        ['Do the prices include the domain and hosting?', 'The build fee is separate from the yearly domain renewal (if you do not own a domain yet). I help pick the cheapest option and set it up until it is live.'],
+        ['How does payment work?', 'A down payment to start, and the balance once the preview link is approved and ready to connect to the domain. For international clients, payment methods are discussed on WhatsApp.'],
+        ['Do you work with international clients?', 'Yes. We can communicate in English, and the Starter plan is priced at around USD 30.'],
+      ],
+    },
+    cta: {
+      title: 'Interested? Let’s Talk First, It’s Free!',
+      sub: 'Got a website idea or need advice on the right plan? Message me now.',
+      btn: 'WhatsApp',
+    },
+    footer: { copy: '© 2026 ichanz.web.id — Free Consultation • Responsive • Live Online' },
+    ui: { theme: 'Toggle theme', lang: 'Switch language', waLabel: 'Chat with ichanz.web.id on WhatsApp' },
+  },
+}

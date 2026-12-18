@@ -1,8 +1,13 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { T, WA_NUMBER, WA_DISPLAY } from './i18n.js'
 
-const WA_NUMBER = '6281252777143'
 const wa = (text) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`
-const WA_DEFAULT = wa('Halo ichanz.web.id, saya mau konsultasi pembuatan website')
+
+const PORTFOLIO = [
+  { domain: 'divianda.my.id', url: 'https://divianda.my.id', img: '/portfolio-divianda.webp' },
+  { domain: 'englizilla.id', url: 'https://englizilla.id', img: '/portfolio-englizilla.webp' },
+  { domain: 'bluecourse.vercel.app', url: 'https://bluecourse.vercel.app', img: '/portfolio-bluecourse.webp' },
+]
 
 const WaIcon = ({ className = 'w-5 h-5' }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -10,160 +15,197 @@ const WaIcon = ({ className = 'w-5 h-5' }) => (
   </svg>
 )
 
-const Badge = ({ children, className = '' }) => (
-  <span className={`inline-block font-mono text-[11px] font-bold tracking-wider uppercase px-3 py-1 rounded-full ${className}`}>
+const SunIcon = () => (
+  <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+  </svg>
+)
+const MoonIcon = () => (
+  <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+  </svg>
+)
+
+const Tag = ({ children, className = '' }) => (
+  <span className={`inline-block font-mono text-[11px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-md ${className}`}>
     {children}
   </span>
 )
 
 const SectionHead = ({ label, title, desc }) => (
-  <div className="max-w-2xl mx-auto text-center mb-10 md:mb-14">
-    <Badge className="bg-tech/10 text-tech mb-4">{label}</Badge>
-    <h2 className="text-2xl md:text-4xl text-navy leading-tight font-extrabold">{title}</h2>
-    {desc && <p className="mt-3 text-base md:text-lg text-ink/80">{desc}</p>}
+  <div className="max-w-2xl mb-10 md:mb-14">
+    <span className="font-mono text-xs font-bold tracking-widest text-accent">{'</> '}{label}</span>
+    <h2 className="mt-3 text-2xl md:text-4xl font-extrabold text-head leading-tight">{title}</h2>
+    {desc && <p className="mt-3 text-base md:text-lg text-muted">{desc}</p>}
   </div>
 )
 
-function Navbar() {
+function Navbar({ t, lang, setLang, dark, setDark }) {
   const links = [
-    ['Portofolio', '#portofolio'],
-    ['Harga', '#harga'],
-    ['Alur Kerja', '#alur'],
-    ['FAQ', '#faq'],
+    [t.nav.work, '#portofolio'],
+    [t.nav.pricing, '#harga'],
+    [t.nav.flow, '#alur'],
+    [t.nav.faq, '#faq'],
   ]
+  const iconBtn =
+    'h-9 w-9 inline-flex items-center justify-center rounded-lg border border-line text-head hover:bg-alt transition-colors'
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-navy/10">
-      <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-        <a href="#top" className="flex items-center gap-2 font-extrabold text-navy text-lg">
-          <span className="font-mono text-tech text-sm bg-ice rounded px-1.5 py-0.5">&lt;/&gt;</span>
+    <header className="sticky top-0 z-40 bg-page/90 backdrop-blur border-b border-line">
+      <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+        <a href="#top" className="flex items-center gap-2 font-extrabold text-head text-base sm:text-lg shrink-0">
+          <span className="font-mono text-accent text-sm bg-alt border border-line rounded px-1.5 py-0.5">&lt;/&gt;</span>
           ichanz.web.id
         </a>
-        <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-navy">
-          {links.map(([t, h]) => (
-            <a key={h} href={h} className="hover:text-tech transition-colors">{t}</a>
+        <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-head">
+          {links.map(([l, h]) => (
+            <a key={h} href={h} className="hover:text-accent transition-colors">{l}</a>
           ))}
         </nav>
-        <a
-          href={WA_DEFAULT}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 bg-wa hover:bg-wa-dark text-navy font-bold text-sm px-4 py-2 rounded-full transition-colors"
-        >
-          <WaIcon className="w-4 h-4" /> Chat WA
-        </a>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setLang(lang === 'id' ? 'en' : 'id')}
+            aria-label={t.ui.lang}
+            className="h-9 px-2.5 inline-flex items-center rounded-lg border border-line font-mono text-xs font-bold text-head hover:bg-alt transition-colors"
+          >
+            <span className={lang === 'id' ? 'text-accent' : 'opacity-50'}>ID</span>
+            <span className="mx-1 opacity-40">/</span>
+            <span className={lang === 'en' ? 'text-accent' : 'opacity-50'}>EN</span>
+          </button>
+          <button type="button" onClick={() => setDark(!dark)} aria-label={t.ui.theme} className={iconBtn}>
+            {dark ? <SunIcon /> : <MoonIcon />}
+          </button>
+          <a
+            href={wa(t.waDefault)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t.ui.waLabel}
+            className="h-9 inline-flex items-center gap-1.5 bg-wa hover:bg-wa-dark text-navy font-bold text-sm px-3 rounded-lg transition-colors"
+          >
+            <WaIcon className="w-4 h-4" /> <span className="hidden min-[430px]:inline">{t.nav.chat}</span>
+          </a>
+        </div>
       </div>
     </header>
   )
 }
 
-function Hero() {
+function Hero({ t }) {
+  const h = t.hero
   return (
-    <section id="top" className="bg-white">
-      <div className="max-w-6xl mx-auto px-4 py-10 md:py-20 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-        <div className="">
-          <Badge className="bg-navy text-white">JASA PEMBUATAN WEBSITE</Badge>
-          <h1 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy leading-[1.15]">
-            Website Rapi &amp; Siap Online, Mulai Rp&nbsp;500&nbsp;Ribu.
-          </h1>
-          <p className="mt-4 text-base md:text-lg text-ink/85 leading-relaxed">
-            Solusi website responsif dan cepat untuk UMKM, bisnis lokal, dan personal brand. Konsultasi santai langsung dengan developernya.
+    <section id="top" className="relative overflow-hidden">
+      <div className="max-w-6xl mx-auto px-4 pt-10 pb-12 md:pt-16 md:pb-20 grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-center">
+        <div>
+          <p className="inline-flex items-center gap-2 font-mono text-xs font-bold text-muted">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-wa opacity-60 animate-ping" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-wa" />
+            </span>
+            {h.eyebrow}
           </p>
+          <h1 className="mt-4 text-[2rem] leading-[1.12] sm:text-5xl lg:text-[3.4rem] font-extrabold text-head tracking-tight">
+            {h.h1a}{' '}
+            <span className="mark whitespace-nowrap">{h.h1b}</span>
+          </h1>
+          <p className="mt-5 text-base md:text-lg text-body leading-relaxed max-w-xl">{h.sub}</p>
+
           <div className="mt-7 flex flex-col sm:flex-row gap-3">
             <a
-              href={WA_DEFAULT}
+              href={wa(t.waDefault)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-dark text-navy font-bold px-6 py-3.5 rounded-xl shadow-md shadow-wa/30 transition-colors"
+              className="inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-dark text-navy font-extrabold px-6 py-3.5 rounded-xl transition-colors"
             >
-              <WaIcon /> Konsultasi Gratis via WA
+              <WaIcon /> {h.cta1}
             </a>
             <a
               href="#portofolio"
-              className="inline-flex items-center justify-center border-2 border-navy text-navy font-bold px-6 py-3.5 rounded-xl hover:bg-navy hover:text-white transition-colors"
+              className="inline-flex items-center justify-center border-2 border-head text-head font-bold px-6 py-3.5 rounded-xl hover:bg-head hover:text-page transition-colors"
             >
-              Lihat Portofolio
+              {h.cta2} <span className="ml-2" aria-hidden="true">↓</span>
             </a>
           </div>
-          <p className="mt-6 text-sm font-semibold text-tech">
-            Proses Cepat • Desain Responsif • Siap Online
-          </p>
+
+          <dl className="mt-9 grid grid-cols-3 gap-3 sm:gap-6 max-w-xl border-t border-line pt-5">
+            {h.stats.map(([n, l]) => (
+              <div key={l}>
+                <dt className="font-mono text-lg sm:text-2xl font-bold text-head leading-none">{n}</dt>
+                <dd className="mt-1.5 text-[11px] sm:text-xs text-muted leading-snug">{l}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-5 text-xs font-mono font-bold text-accent">{h.trust}</p>
         </div>
-        <div className="relative">
-          <div className="bg-ice rounded-3xl border border-tech/15 overflow-hidden max-w-sm mx-auto md:max-w-none">
+
+        <div className="relative max-w-md w-full mx-auto lg:max-w-none pb-10">
+          <div className="relative rounded-3xl bg-panel border-2 border-navy hard-shadow overflow-hidden">
+            <div className="absolute inset-0 dot-grid opacity-70" aria-hidden="true" />
             <img
               src="/mascot.jpg"
-              alt="Maskot Ichan Mini Dev membawa laptop ichanz.web.id dan es kopi"
+              alt={h.mascotAlt}
               width="600"
               height="600"
-              className="w-full h-auto mix-blend-multiply"
+              className="relative w-full h-auto mix-blend-multiply"
               fetchPriority="high"
             />
+            <Tag className="absolute top-3 left-3 bg-navy text-white">{h.tag}</Tag>
           </div>
-          <Badge className="absolute top-3 left-3 bg-white text-tech border border-tech/20 shadow-sm">MOBILE READY</Badge>
+
+          <div className="absolute -top-3 right-0 sm:-right-3 max-w-[58%] bg-card border border-line rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-[12px] sm:text-sm text-body shadow-lg floaty">
+            <span className="flex items-center gap-1.5 font-mono text-[10px] font-bold text-accent mb-1">
+              <WaIcon className="w-3 h-3 text-wa" /> ichanz
+            </span>
+            {h.bubble}
+          </div>
+
+          <a
+            href="https://divianda.my.id"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="absolute bottom-0 -left-1 sm:-left-5 w-[52%] rounded-xl overflow-hidden border border-line bg-card shadow-xl hover:-translate-y-1 transition-transform"
+            aria-label="divianda.my.id"
+          >
+            <div className="flex items-center gap-1.5 px-2.5 py-1.5 border-b border-line bg-alt">
+              <span className="w-2 h-2 rounded-full bg-red-400" />
+              <span className="w-2 h-2 rounded-full bg-yellow-400" />
+              <span className="w-2 h-2 rounded-full bg-green-400" />
+              <span className="ml-1.5 font-mono text-[10px] text-muted truncate">divianda.my.id</span>
+              <span className="ml-auto font-mono text-[9px] font-bold bg-wa text-navy rounded px-1">LIVE</span>
+            </div>
+            <img src="/portfolio-divianda.webp" alt="" loading="lazy" className="w-full aspect-[16/10] object-cover object-top" />
+          </a>
         </div>
       </div>
     </section>
   )
 }
 
-const PORTFOLIO = [
-  {
-    domain: 'divianda.my.id',
-    label: 'Studio Interaktif',
-    desc: 'Studio desain kebaya interaktif — 1 foto kain jadi preview desain & variasi model.',
-    url: 'https://divianda.my.id',
-    img: '/portfolio-divianda.webp',
-  },
-  {
-    domain: 'englizilla.id',
-    label: 'Web App Edukasi',
-    desc: 'Aplikasi belajar bahasa Inggris lengkap dengan fitur placement test online.',
-    url: 'https://englizilla.id',
-    img: '/portfolio-englizilla.webp',
-  },
-  {
-    domain: 'bluecourse.vercel.app',
-    label: 'Platform Simulasi',
-    desc: 'Platform simulasi tes bahasa Inggris untuk latihan Listening, Structure, dan Reading.',
-    url: 'https://bluecourse.vercel.app',
-    img: '/portfolio-bluecourse.webp',
-  },
-]
-
-function Portfolio() {
+function Portfolio({ t }) {
   return (
-    <section id="portofolio" className="bg-ice py-14 md:py-20">
+    <section id="portofolio" className="bg-alt py-14 md:py-20 border-y border-line">
       <div className="max-w-6xl mx-auto px-4">
-        <SectionHead
-          label="PORTOFOLIO"
-          title="Portofolio Website Nyata (Sudah Online)"
-          desc="Bukan sekadar contoh desain. Semua website di bawah ini sudah aktif dan bisa langsung kamu cek."
-        />
+        <SectionHead label={t.work.label} title={t.work.title} desc={t.work.desc} />
         <div className="grid gap-6 md:grid-cols-3">
-          {PORTFOLIO.map((p) => (
-            <article key={p.domain} className="bg-white rounded-2xl border border-navy/10 overflow-hidden flex flex-col shadow-sm">
-              <div className="relative bg-navy/5 aspect-[16/10] overflow-hidden">
-                <img
-                  src={p.img}
-                  alt={`Tampilan website ${p.domain}`}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-top"
-                />
-                <Badge className="absolute top-3 right-3 bg-wa text-navy flex items-center gap-1.5">
+          {PORTFOLIO.map((p, i) => (
+            <article key={p.domain} className="bg-card rounded-2xl border border-line overflow-hidden flex flex-col">
+              <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-alt">
+                <img src={p.img} alt={t.work.alt(p.domain)} loading="lazy" className="w-full h-full object-cover object-top" />
+                <Tag className="absolute top-3 right-3 bg-wa text-navy flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-navy animate-pulse" /> LIVE
-                </Badge>
+                </Tag>
               </div>
               <div className="p-5 flex flex-col flex-1">
-                <span className="font-mono text-xs font-bold text-tech uppercase tracking-wide">{p.label}</span>
-                <h3 className="mt-1 text-lg font-extrabold text-navy break-words">{p.domain}</h3>
-                <p className="mt-2 text-sm text-ink/80 leading-relaxed flex-1">{p.desc}</p>
+                <span className="font-mono text-xs font-bold text-accent uppercase tracking-wide">{t.work.items[i].label}</span>
+                <h3 className="mt-1 text-lg font-extrabold text-head break-words">{p.domain}</h3>
+                <p className="mt-2 text-sm text-muted leading-relaxed flex-1">{t.work.items[i].desc}</p>
                 <a
                   href={p.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center justify-center gap-2 border-2 border-tech text-tech font-bold text-sm py-2.5 rounded-xl hover:bg-tech hover:text-white transition-colors"
+                  className="mt-5 inline-flex items-center justify-center gap-2 border-2 border-accent text-accent font-bold text-sm py-2.5 rounded-xl hover:bg-accent hover:text-page transition-colors"
                 >
-                  Cek Web <span aria-hidden="true">↗</span>
+                  {t.work.cta} <span aria-hidden="true">↗</span>
                 </a>
               </div>
             </article>
@@ -174,140 +216,104 @@ function Portfolio() {
   )
 }
 
-const PLANS = [
-  {
-    name: 'Starter',
-    price: 'Mulai Rp 500.000',
-    for: 'UMKM, profil usaha, personal brand.',
-    features: ['Landing page 1 halaman', 'Desain responsif HP/laptop', 'Tombol arah ke WhatsApp', 'Revisi ringan'],
-    cta: 'Pilih Starter',
-    msg: 'Halo ichanz.web.id, saya tertarik paket Starter (mulai Rp 500.000). Boleh konsultasi?',
-    featured: true,
-  },
-  {
-    name: 'Bisnis',
-    price: 'Custom',
-    for: 'Bisnis yang butuh katalog atau banyak halaman.',
-    features: ['Multi-halaman', 'Katalog produk/layanan rapi', 'Optimasi dasar tampilan pencarian', 'Dukungan domain .id / .com'],
-    cta: 'Tanya Harga',
-    msg: 'Halo ichanz.web.id, saya mau tanya harga paket Bisnis.',
-  },
-  {
-    name: 'Web App',
-    price: 'Custom',
-    for: 'Sistem interaktif, kuis, simulasi, atau fitur khusus.',
-    features: ['Logika interaktif', 'Alur pengguna khusus', 'Integrasi API/database bila diperlukan'],
-    cta: 'Diskusikan Ide',
-    msg: 'Halo ichanz.web.id, saya punya ide web app dan mau diskusi.',
-  },
-]
-
 const Check = () => (
-  <svg viewBox="0 0 20 20" className="w-5 h-5 shrink-0 text-tech mt-0.5" fill="currentColor" aria-hidden="true">
+  <svg viewBox="0 0 20 20" className="w-5 h-5 shrink-0 text-accent mt-0.5" fill="currentColor" aria-hidden="true">
     <path fillRule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 9.7a1 1 0 1 1 1.4-1.4l3.8 3.8 6.8-6.8a1 1 0 0 1 1.4 0Z" clipRule="evenodd" />
   </svg>
 )
 
-function Pricing() {
+function Pricing({ t }) {
+  const p = t.pricing
   return (
-    <section id="harga" className="bg-white py-14 md:py-20">
+    <section id="harga" className="py-14 md:py-20">
       <div className="max-w-6xl mx-auto px-4">
-        <SectionHead label="HARGA" title="Harga Bersahabat, Sesuai Kebutuhan" />
-        <div className="grid gap-6 md:grid-cols-3">
-          {PLANS.map((p) => (
-            <div
-              key={p.name}
-              className={`rounded-2xl p-6 flex flex-col border-2 ${p.featured ? 'border-tech bg-ice' : 'border-navy/10 bg-white'}`}
-            >
-              <div className="flex items-center justify-between">
-                <h3 className="text-xl font-extrabold text-navy">{p.name}</h3>
-                {p.featured && <Badge className="bg-tech text-white">POPULER</Badge>}
-              </div>
-              <p className="mt-3 text-2xl font-extrabold text-navy">{p.price}</p>
-              <p className="mt-2 text-sm text-ink/80"><span className="font-semibold">Cocok untuk:</span> {p.for}</p>
-              <ul className="mt-5 space-y-2.5 flex-1">
-                {p.features.map((f) => (
-                  <li key={f} className="flex gap-2 text-sm text-ink"><Check />{f}</li>
-                ))}
-              </ul>
-              <a
-                href={wa(p.msg)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`mt-6 inline-flex items-center justify-center gap-2 font-bold py-3 rounded-xl transition-colors ${
-                  p.featured ? 'bg-wa hover:bg-wa-dark text-navy' : 'border-2 border-navy text-navy hover:bg-navy hover:text-white'
+        <SectionHead label={p.label} title={p.title} />
+        <div className="grid gap-6 md:grid-cols-3 items-stretch">
+          {p.plans.map((pl, i) => {
+            const featured = i === 0
+            return (
+              <div
+                key={pl.name}
+                className={`rounded-2xl p-6 flex flex-col border-2 ${
+                  featured ? 'border-navy bg-card hard-shadow' : 'border-line bg-card'
                 }`}
               >
-                {p.featured && <WaIcon className="w-4 h-4" />} {p.cta}
-              </a>
-            </div>
-          ))}
+                <div className="flex items-center justify-between">
+                  <h3 className="text-xl font-extrabold text-head">{pl.name}</h3>
+                  {featured && <Tag className="bg-navy text-white">{p.popular}</Tag>}
+                </div>
+                <p className="mt-3 text-2xl md:text-[1.7rem] font-extrabold text-head leading-tight">{pl.price}</p>
+                <p className="font-mono text-sm font-bold text-accent">{pl.alt}</p>
+                <p className="mt-3 text-sm text-muted"><span className="font-semibold text-body">{p.forLabel}</span> {pl.for}</p>
+                <ul className="mt-5 space-y-2.5 flex-1">
+                  {pl.features.map((f) => (
+                    <li key={f} className="flex gap-2 text-sm text-body"><Check />{f}</li>
+                  ))}
+                </ul>
+                <a
+                  href={wa(pl.msg)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`mt-6 inline-flex items-center justify-center gap-2 font-bold py-3 rounded-xl transition-colors ${
+                    featured ? 'bg-wa hover:bg-wa-dark text-navy' : 'border-2 border-head text-head hover:bg-head hover:text-page'
+                  }`}
+                >
+                  {featured && <WaIcon className="w-4 h-4" />} {pl.cta}
+                </a>
+              </div>
+            )
+          })}
         </div>
+        <p className="mt-6 text-xs sm:text-sm text-muted max-w-3xl">{p.note}</p>
       </div>
     </section>
   )
 }
 
-const STEPS = [
-  ['01', 'Chat Kebutuhan', 'Ceritakan usaha atau ide websitemu lewat WhatsApp.'],
-  ['02', 'Preview Demo', 'Kami buatkan link preview sementara agar bisa langsung dicek di HP.'],
-  ['03', 'Revisi Cepat', 'Rapikan teks, warna, atau foto sampai benar-benar pas.'],
-  ['04', 'Online & Siap Sebar', 'Domain aktif dan link siap dipasang di bio IG, TikTok, serta Google Maps.'],
-]
-
-function Workflow() {
+function Workflow({ t }) {
   return (
-    <section id="alur" className="bg-ice py-14 md:py-20">
+    <section id="alur" className="bg-alt border-y border-line py-14 md:py-20">
       <div className="max-w-6xl mx-auto px-4">
-        <SectionHead label="ALUR KERJA" title="Alur Kerja yang Simpel" />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {STEPS.map(([n, t, d]) => (
-            <div key={n} className="bg-white rounded-2xl p-6 border border-navy/10">
-              <span className="font-mono text-sm font-bold text-white bg-navy rounded-lg px-2.5 py-1">{n}</span>
-              <h3 className="mt-4 text-lg font-extrabold text-navy">{t}</h3>
-              <p className="mt-2 text-sm text-ink/80 leading-relaxed">{d}</p>
-            </div>
+        <SectionHead label={t.flow.label} title={t.flow.title} />
+        <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {t.flow.steps.map(([title, d], i) => (
+            <li key={title} className="bg-card rounded-2xl p-6 border border-line">
+              <span className="font-mono text-4xl font-bold text-accent/40 leading-none">0{i + 1}</span>
+              <h3 className="mt-3 text-lg font-extrabold text-head">{title}</h3>
+              <p className="mt-2 text-sm text-muted leading-relaxed">{d}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )
 }
 
-const FAQS = [
-  ['Berapa lama proses pembuatannya?', 'Landing page Starter biasanya selesai dalam 2–4 hari kerja tergantung kelengkapan materi (teks & foto).'],
-  ['Apakah bisa revisi kalau ada yang kurang pas?', 'Bisa. Setiap proyek mendapat sesi revisi ringan sebelum website resmi dipublikasikan ke domain utama.'],
-  ['Apakah harga sudah termasuk domain dan hosting?', 'Biaya pembuatan terpisah dari perpanjangan domain tahunan (jika belum punya domain). Kami bantu pilihkan opsi yang paling hemat dan langsung dibantu setting sampai aktif.'],
-  ['Bagaimana sistem pembayarannya?', 'DP di awal untuk mulai pengerjaan, pelunasan setelah link preview sudah sesuai dan siap dihubungkan ke domain.'],
-]
-
-function FAQ() {
+function FAQ({ t }) {
   const [open, setOpen] = useState(0)
   return (
-    <section id="faq" className="bg-white py-14 md:py-20">
+    <section id="faq" className="py-14 md:py-20">
       <div className="max-w-3xl mx-auto px-4">
-        <SectionHead label="FAQ" title="Pertanyaan yang Sering Muncul" />
+        <SectionHead label={t.faq.label} title={t.faq.title} />
         <div className="space-y-3">
-          {FAQS.map(([q, a], i) => {
+          {t.faq.items.map(([q, a], i) => {
             const isOpen = open === i
             return (
-              <div key={q} className="border border-navy/15 rounded-xl overflow-hidden">
+              <div key={q} className="border border-line rounded-xl overflow-hidden bg-card">
                 <h3>
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={`faq-${i}`}
                     onClick={() => setOpen(isOpen ? -1 : i)}
-                    className="w-full flex items-center justify-between gap-4 text-left px-5 py-4 font-bold text-navy bg-white hover:bg-ice transition-colors"
+                    className="w-full flex items-center justify-between gap-4 text-left px-5 py-4 font-bold text-head hover:bg-alt transition-colors"
                   >
                     <span>{q}</span>
-                    <span className={`text-tech text-xl transition-transform ${isOpen ? 'rotate-45' : ''}`} aria-hidden="true">+</span>
+                    <span className={`text-accent text-xl transition-transform ${isOpen ? 'rotate-45' : ''}`} aria-hidden="true">+</span>
                   </button>
                 </h3>
                 {isOpen && (
-                  <div id={`faq-${i}`} className="px-5 pb-5 text-sm md:text-base text-ink/85 leading-relaxed">
-                    {a}
-                  </div>
+                  <div id={`faq-${i}`} className="px-5 pb-5 text-sm md:text-base text-body leading-relaxed">{a}</div>
                 )}
               </div>
             )
@@ -318,33 +324,31 @@ function FAQ() {
   )
 }
 
-function CtaBanner() {
+function CtaBanner({ t }) {
   return (
-    <section className="bg-navy py-14 md:py-20">
+    <section className="bg-navy py-14 md:py-20 border-t border-white/10">
       <div className="max-w-3xl mx-auto px-4 text-center">
-        <h2 className="text-2xl md:text-4xl font-extrabold text-white leading-tight">Tertarik? Yuk Ngobrol Dulu, Gratis!</h2>
-        <p className="mt-3 text-base md:text-lg text-white/85">
-          Punya ide website atau butuh saran paket yang pas? Langsung chat sekarang.
-        </p>
+        <h2 className="text-2xl md:text-4xl font-extrabold text-white leading-tight">{t.cta.title}</h2>
+        <p className="mt-3 text-base md:text-lg text-white/85">{t.cta.sub}</p>
         <a
-          href={WA_DEFAULT}
+          href={wa(t.waDefault)}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-8 inline-flex items-center justify-center gap-3 bg-wa hover:bg-wa-dark text-navy font-extrabold text-base md:text-lg px-6 md:px-8 py-4 rounded-2xl shadow-lg shadow-black/20 transition-colors max-w-full"
         >
-          <WaIcon className="w-6 h-6 shrink-0" /> WhatsApp: 081-252-777-143
+          <WaIcon className="w-6 h-6 shrink-0" /> {t.cta.btn}: {WA_DISPLAY}
         </a>
       </div>
     </section>
   )
 }
 
-function Footer() {
+function Footer({ t }) {
   return (
     <footer className="bg-navy border-t border-white/10 text-white/80 text-sm">
       <div className="max-w-6xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
-        <p>© 2026 ichanz.web.id — Konsultasi Gratis • Responsif • Siap Online</p>
-        <div className="flex items-center gap-4 font-semibold">
+        <p>{t.footer.copy}</p>
+        <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-1 font-semibold">
           <a href="https://www.instagram.com/ichanz.web.id" target="_blank" rel="noopener noreferrer" className="hover:text-white">
             Instagram @ichanz.web.id
           </a>
@@ -357,34 +361,57 @@ function Footer() {
   )
 }
 
-function FloatingWA() {
+function FloatingWA({ t }) {
   return (
     <a
-      href={WA_DEFAULT}
+      href={wa(t.waDefault)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat WhatsApp ichanz.web.id"
-      className="fixed bottom-4 right-4 z-50 w-14 h-14 rounded-full bg-wa hover:bg-wa-dark text-white shadow-lg shadow-black/25 flex items-center justify-center transition-colors"
+      aria-label={t.ui.waLabel}
+      className="fixed bottom-4 right-4 z-50 w-14 h-14 rounded-full bg-wa hover:bg-wa-dark text-navy shadow-lg shadow-black/30 flex items-center justify-center transition-colors"
     >
       <WaIcon className="w-8 h-8" />
     </a>
   )
 }
 
+const initialLang = () => {
+  const s = localStorage.getItem('lang')
+  if (s === 'id' || s === 'en') return s
+  return (navigator.language || 'id').toLowerCase().startsWith('id') ? 'id' : 'en'
+}
+const initialDark = () => document.documentElement.classList.contains('dark')
+
 export default function App() {
+  const [lang, setLang] = useState(initialLang)
+  const [dark, setDark] = useState(initialDark)
+  const t = T[lang]
+
+  useEffect(() => {
+    document.documentElement.lang = lang
+    document.title = t.meta.title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.desc)
+    localStorage.setItem('lang', lang)
+  }, [lang, t])
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark)
+    localStorage.setItem('theme', dark ? 'dark' : 'light')
+  }, [dark])
+
   return (
     <div className="overflow-x-hidden">
-      <Navbar />
+      <Navbar t={t} lang={lang} setLang={setLang} dark={dark} setDark={setDark} />
       <main>
-        <Hero />
-        <Portfolio />
-        <Pricing />
-        <Workflow />
-        <FAQ />
-        <CtaBanner />
+        <Hero t={t} />
+        <Portfolio t={t} />
+        <Pricing t={t} />
+        <Workflow t={t} />
+        <FAQ t={t} />
+        <CtaBanner t={t} />
       </main>
-      <Footer />
-      <FloatingWA />
+      <Footer t={t} />
+      <FloatingWA t={t} />
     </div>
   )
 }

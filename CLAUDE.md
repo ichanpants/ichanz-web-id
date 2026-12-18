@@ -118,3 +118,9 @@ Catatan untuk maskot: jika background gambar maskot belum transparan, samakan wa
 - **DILARANG** menambahkan menu, halaman, atau fitur kompleks di luar 6 section di atas.
 - Pastikan kontras teks selalu tinggi, padding nyaman di layar HP (`360px`–`430px`), dan tidak ada elemen yang luber horizontal (`overflow-x-hidden`).
 - Tambahkan `<title>` dan `<meta name="description">` SEO dasar di `index.html` untuk **ichanz.web.id**.
+## Revisi (19 Des 2026) — menggantikan aturan di atas jika bertentangan
+- **Bilingual ID/EN** via toggle di navbar (teks di `src/i18n.js`). Bahasa awal mengikuti bahasa browser, disimpan di localStorage.
+- **Mode terang/gelap** via toggle di navbar (token warna di `src/index.css`). Awal mengikuti preferensi sistem.
+- **Harga dua mata uang**: Starter Rp 500.000 ≈ USD 30 (kurs patokan sudah memperhitungkan biaya transfer antar-mata uang).
+- Hero dirombak: headline baru, statistik, bubble chat, kartu situs live. Tetap tanpa gradien ungu/neon.
+- Deploy: GitHub Pages dari repo publik `ichanpants/ichanz-web-id` (workflow `.github/workflows/deploy.yml`), DNS di IDwebhost.
