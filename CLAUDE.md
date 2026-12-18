@@ -124,3 +124,6 @@ Catatan untuk maskot: jika background gambar maskot belum transparan, samakan wa
 - **Harga dua mata uang**: Starter Rp 500.000 ≈ USD 30 (kurs patokan sudah memperhitungkan biaya transfer antar-mata uang).
 - Hero dirombak: headline baru, statistik, bubble chat, kartu situs live. Tetap tanpa gradien ungu/neon.
 - Deploy: GitHub Pages dari repo publik `ichanpants/ichanz-web-id` (workflow `.github/workflows/deploy.yml`), DNS di IDwebhost.
+- **Section Simulasi** (`#simulasi`, antara Portofolio dan Harga) diizinkan menggantikan larangan menambah section: simulator preview website **tanpa AI** (nama usaha, jenis, warna, gaya huruf → preview instan di browser, tombol kirim pilihan ke WhatsApp). Tanpa login, tanpa backend. Warna swatch di preview adalah pilihan klien, bukan palet situs. Versi AI ditunda sampai ada permintaan nyata (butuh proxy + Turnstile + batas per IP).
+- **Footer**: ikon Instagram/TikTok/Facebook ke `@ichanpants` (tanpa teks handle), counter pengunjung via abacus.jasoncameron.dev (namespace `ichanz.web.id`).
+- **Toggle bahasa** memakai bendera SVG (ID/EN).

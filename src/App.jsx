@@ -66,6 +66,7 @@ function FlagEN() {
 function Navbar({ t, lang, setLang, dark, setDark }) {
   const links = [
     [t.nav.work, '#portofolio'],
+    [t.nav.sim, '#simulasi'],
     [t.nav.pricing, '#harga'],
     [t.nav.flow, '#alur'],
     [t.nav.faq, '#faq'],
@@ -253,6 +254,119 @@ const Check = () => (
     <path fillRule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 9.7a1 1 0 1 1 1.4-1.4l3.8 3.8 6.8-6.8a1 1 0 0 1 1.4 0Z" clipRule="evenodd" />
   </svg>
 )
+
+const SIM_COLORS = ['#2271B1', '#15803D', '#B4402A', '#A16207', '#163A6B']
+const SIM_FONTS = ["'Plus Jakarta Sans', system-ui, sans-serif", "Georgia, 'Times New Roman', serif"]
+
+function Simulator({ t }) {
+  const s = t.sim
+  const [name, setName] = useState('')
+  const [type, setType] = useState(0)
+  const [color, setColor] = useState(0)
+  const [font, setFont] = useState(0)
+
+  const shown = name.trim() || s.defaultName
+  const ty = s.types[type]
+  const c = SIM_COLORS[color]
+  const slug = shown.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 18) || 'usahamu'
+  const chip = (active) =>
+    'px-3 py-2 rounded-lg border text-sm font-semibold transition-colors ' +
+    (active ? 'bg-accent text-page border-accent' : 'border-line text-head hover:bg-alt')
+
+  return (
+    <section id="simulasi" className="bg-page py-14 md:py-20">
+      <div className="max-w-6xl mx-auto px-4">
+        <SectionHead label={s.label} title={s.title} desc={s.desc} />
+        <div className="grid gap-8 lg:grid-cols-[360px_1fr] items-start">
+          <div className="order-2 lg:order-1 bg-card border border-line rounded-2xl p-5 space-y-5">
+            <label className="block">
+              <span className="text-sm font-bold text-head">{s.nameLabel}</span>
+              <input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                maxLength={28}
+                placeholder={s.namePh}
+                className="mt-2 w-full h-11 px-3 rounded-lg border border-line bg-page text-head placeholder:text-muted/70 focus:outline-2 focus:outline-accent"
+              />
+            </label>
+            <div>
+              <span className="text-sm font-bold text-head">{s.typeLabel}</span>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {s.types.map((x, i) => (
+                  <button key={x.label} type="button" onClick={() => setType(i)} aria-pressed={type === i} className={chip(type === i)}>{x.label}</button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <span className="text-sm font-bold text-head">{s.colorLabel}</span>
+              <div className="mt-2 flex flex-wrap gap-3">
+                {SIM_COLORS.map((col, i) => (
+                  <button
+                    key={col}
+                    type="button"
+                    onClick={() => setColor(i)}
+                    aria-label={s.colors[i]}
+                    aria-pressed={color === i}
+                    title={s.colors[i]}
+                    style={{ backgroundColor: col }}
+                    className={'h-9 w-9 rounded-full border-2 transition-transform ' + (color === i ? 'border-head scale-110 ring-2 ring-offset-2 ring-offset-card ring-accent' : 'border-transparent')}
+                  />
+                ))}
+              </div>
+            </div>
+            <div>
+              <span className="text-sm font-bold text-head">{s.styleLabel}</span>
+              <div className="mt-2 flex gap-2">
+                {s.styles.map((x, i) => (
+                  <button key={x} type="button" onClick={() => setFont(i)} aria-pressed={font === i} style={{ fontFamily: SIM_FONTS[i] }} className={chip(font === i)}>{x}</button>
+                ))}
+              </div>
+            </div>
+            <a
+              href={wa(s.msg(shown, ty.label, s.colors[color], s.styles[font]))}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 bg-wa hover:bg-wa-dark text-navy font-bold py-3 rounded-xl transition-colors"
+            >
+              <WaIcon /> {s.cta}
+            </a>
+            <p className="text-xs text-muted">{s.note}</p>
+          </div>
+
+          <div className="order-1 lg:order-2 min-w-0 rounded-2xl border border-line bg-card overflow-hidden hard-shadow" aria-live="polite">
+            <div className="flex items-center gap-2 px-4 py-2.5 bg-alt border-b border-line">
+              <span className="flex gap-1.5" aria-hidden="true">
+                <i className="h-2.5 w-2.5 rounded-full bg-line" /><i className="h-2.5 w-2.5 rounded-full bg-line" /><i className="h-2.5 w-2.5 rounded-full bg-line" />
+              </span>
+              <span className="flex-1 min-w-0 truncate rounded-md bg-page border border-line px-3 py-1 font-mono text-xs text-muted">{slug}.com</span>
+            </div>
+            <div style={{ fontFamily: SIM_FONTS[font] }} className="bg-white text-[#1F2937]">
+              <div style={{ backgroundColor: c }} className="px-5 py-10 md:py-14 text-white text-center">
+                <h3 className="text-2xl md:text-4xl font-extrabold break-words">{shown}</h3>
+                <p className="mt-3 text-sm md:text-base opacity-90 max-w-md mx-auto">{ty.tag}</p>
+                <span style={{ color: c }} className="mt-6 inline-block bg-white font-bold text-sm px-5 py-2.5 rounded-full">{ty.cta}</span>
+              </div>
+              <div className="p-5 md:p-8">
+                <p style={{ color: c }} className="text-xs font-bold uppercase tracking-widest">{s.services}</p>
+                <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                  {ty.items.map((it, i) => (
+                    <div key={it} className="rounded-xl border border-[#E5E7EB] p-4">
+                      <span style={{ backgroundColor: c }} className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-white text-sm font-bold">{i + 1}</span>
+                      <p className="mt-3 font-bold text-sm break-words">{it}</p>
+                    </div>
+                  ))}
+                </div>
+                <span className="mt-6 inline-flex items-center gap-2 bg-[#25D366] text-[#163A6B] font-bold text-sm px-4 py-2.5 rounded-xl">
+                  <WaIcon className="w-4 h-4" /> {s.wa}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
 
 function Pricing({ t }) {
   const p = t.pricing
@@ -488,6 +602,7 @@ export default function App() {
       <main>
         <Hero t={t} />
         <Portfolio t={t} />
+        <Simulator t={t} />
         <Pricing t={t} />
         <Workflow t={t} />
         <FAQ t={t} />
