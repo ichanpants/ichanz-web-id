@@ -21,7 +21,7 @@ export const T = {
       mascotAlt: 'Maskot Ichan Mini Dev membawa laptop ichanz.web.id dan es kopi',
       tag: 'MOBILE READY',
       stats: [
-        ['3', 'website nyata sudah online'],
+        ['5', 'website nyata sudah online'],
         ['2–4', 'hari kerja, paket Starter'],
         ['Rp 500rb', '≈ USD 30, harga mulai'],
       ],
@@ -31,11 +31,14 @@ export const T = {
       title: 'Portofolio Website Nyata (Sudah Online)',
       desc: 'Bukan sekadar contoh desain. Semua website di bawah ini sudah aktif dan bisa langsung kamu cek.',
       cta: 'Cek Web',
+      hint: 'Scroll untuk lihat • klik untuk buka',
       alt: (d) => `Tampilan website ${d}`,
       items: [
         { label: 'Studio Interaktif', desc: 'Studio desain kebaya interaktif — 1 foto kain jadi preview desain & variasi model.' },
         { label: 'Web App Edukasi', desc: 'Aplikasi belajar bahasa Inggris lengkap dengan fitur placement test online.' },
         { label: 'Platform Simulasi', desc: 'Platform simulasi tes bahasa Inggris untuk latihan Listening, Structure, dan Reading.' },
+        { label: 'Toko Kue Online', desc: 'Katalog kue, cookies, dan hampers rumahan dengan keranjang pesanan yang langsung terkirim ke WhatsApp.' },
+        { label: 'Booking Rental Mobil', desc: 'Sistem booking rental mobil lepas kunci dan dengan sopir di Jember & Bondowoso, lengkap dengan pilihan armada.' },
       ],
     },
     pricing: {
@@ -140,7 +143,7 @@ export const T = {
       mascotAlt: 'Ichan Mini Dev mascot holding an ichanz.web.id laptop and an iced coffee',
       tag: 'MOBILE READY',
       stats: [
-        ['3', 'real websites already live'],
+        ['5', 'real websites already live'],
         ['2–4', 'working days, Starter plan'],
         ['$30', '≈ Rp 500,000, starting price'],
       ],
@@ -150,11 +153,14 @@ export const T = {
       title: 'Real Websites, Already Live',
       desc: 'Not just design mockups. Every website below is live and you can check it yourself right now.',
       cta: 'Visit site',
+      hint: 'Scroll to preview • click to open',
       alt: (d) => `Screenshot of ${d}`,
       items: [
         { label: 'Interactive Studio', desc: 'An interactive kebaya design studio — one fabric photo becomes a design preview and model variations.' },
         { label: 'Education Web App', desc: 'An English learning app complete with an online placement test.' },
         { label: 'Simulation Platform', desc: 'An English test simulation platform for Listening, Structure and Reading practice.' },
+        { label: 'Online Bakery Shop', desc: 'A catalog of homemade cakes, cookies, and hampers with an order cart that sends straight to WhatsApp.' },
+        { label: 'Car Rental Booking', desc: 'A booking system for self-drive and chauffeured car rental in Jember & Bondowoso, with a fleet picker.' },
       ],
     },
     pricing: {

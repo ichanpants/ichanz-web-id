@@ -4,9 +4,11 @@ import { T, WA_NUMBER, WA_DISPLAY } from './i18n.js'
 const wa = (text) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`
 
 const PORTFOLIO = [
-  { domain: 'divianda.my.id', url: 'https://divianda.my.id', img: '/portfolio-divianda.webp' },
-  { domain: 'englizilla.id', url: 'https://englizilla.id', img: '/portfolio-englizilla.webp' },
-  { domain: 'bluecourse.vercel.app', url: 'https://bluecourse.vercel.app', img: '/portfolio-bluecourse.webp' },
+  { domain: 'divianda.my.id', url: 'https://divianda.my.id', img: '/portfolio-divianda-full.webp' },
+  { domain: 'englizilla.id', url: 'https://englizilla.id', img: '/portfolio-englizilla-full.webp' },
+  { domain: 'bluecourse.web.id', url: 'https://bluecourse.web.id', img: '/portfolio-bluecourse-full.webp' },
+  { domain: 'rahmabakery.my.id', url: 'https://rahmabakery.my.id', img: '/portfolio-rahmabakery-full.webp' },
+  { domain: 'bmjtransindo.biz.id', url: 'https://bmjtransindo.biz.id', img: '/portfolio-bmjtransindo-full.webp' },
 ]
 
 const WaIcon = ({ className = 'w-5 h-5' }) => (
@@ -219,14 +221,25 @@ function Portfolio({ t }) {
     <section id="portofolio" className="bg-alt py-14 md:py-20 border-y border-line">
       <div className="max-w-6xl mx-auto px-4">
         <SectionHead label={t.work.label} title={t.work.title} desc={t.work.desc} />
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {PORTFOLIO.map((p, i) => (
             <article key={p.domain} className="bg-card rounded-2xl border border-line overflow-hidden flex flex-col">
-              <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-alt">
-                <img src={p.img} alt={t.work.alt(p.domain)} loading="lazy" className="w-full h-full object-cover object-top" />
-                <Tag className="absolute top-3 right-3 bg-wa text-navy flex items-center gap-1.5">
+              <div className="relative h-[260px] sm:h-[280px] border-b border-line bg-alt">
+                <a
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t.work.cta + ' ' + p.domain}
+                  className="block h-full overflow-y-auto overscroll-contain [scrollbar-width:thin] cursor-pointer"
+                >
+                  <img src={p.img} alt={t.work.alt(p.domain)} loading="lazy" width="900" className="w-full h-auto block" />
+                </a>
+                <Tag className="absolute top-3 right-3 bg-wa text-navy flex items-center gap-1.5 pointer-events-none">
                   <span className="w-1.5 h-1.5 rounded-full bg-navy animate-pulse" /> LIVE
                 </Tag>
+                <span className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-navy/85 text-white font-mono text-[10px] px-3 py-1">
+                  {t.work.hint}
+                </span>
               </div>
               <div className="p-5 flex flex-col flex-1">
                 <span className="font-mono text-xs font-bold text-accent uppercase tracking-wide">{t.work.items[i].label}</span>
