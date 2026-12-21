@@ -721,7 +721,14 @@ function Footer({ t, lang }) {
     <footer className="bg-navy border-t border-white/10 text-white/80 text-sm">
       <div className="max-w-6xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
         <p>{t.footer.copy}</p>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="mailto:mochtarichan@gmail.com"
+            className="h-10 inline-flex items-center gap-2 rounded-full border border-white/20 px-4 text-white/80 hover:text-white hover:bg-white/10 transition-colors font-semibold"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+            mochtarichan@gmail.com
+          </a>
           {SOCIALS.map((s) => (
             <a
               key={s.name}
