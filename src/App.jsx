@@ -208,7 +208,7 @@ function Hero({ t }) {
               <span className="ml-1.5 font-mono text-[10px] text-muted truncate">divianda.my.id</span>
               <span className="ml-auto font-mono text-[9px] font-bold bg-wa text-navy rounded px-1">LIVE</span>
             </div>
-            <img src="/portfolio-divianda.webp" alt="" loading="lazy" className="w-full aspect-[16/10] object-cover object-top" />
+            <img src="/portfolio-divianda-full.webp" alt="" loading="lazy" className="w-full aspect-[16/10] object-cover object-top" />
           </a>
         </div>
       </div>
