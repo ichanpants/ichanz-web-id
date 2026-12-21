@@ -268,7 +268,7 @@ const Check = () => (
   </svg>
 )
 
-const SIM_COLORS = ['#2271B1', '#15803D', '#B4402A', '#A16207', '#163A6B']
+const SIM_COLORS = ['#2271B1', '#15803D', '#B4402A', '#A16207', '#163A6B', '#0F766E', '#BE185D', '#C2410C', '#B91C1C', '#6D28D9', '#334155', '#7C2D12']
 const SIM_FONTS = [
   { h: "'Plus Jakarta Sans', system-ui, sans-serif", b: "'Plus Jakarta Sans', system-ui, sans-serif" },
   { h: "'Playfair Display', Georgia, serif", b: "Georgia, 'Times New Roman', serif" },
@@ -283,7 +283,27 @@ const SIM_ICONS = [
   'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3Z',
   'M3 4h2l2.5 11h10L20 7H6.5M9 20h.01M17 20h.01',
 ]
-const SIM_FEATURES = ['gallery', 'testi', 'login', 'location', 'form']
+const CART_PATH = 'M3 4h2l2.5 11h10L20 7H6.5M9 20h.01M17 20h.01'
+const SIM_FEATURES = ['gallery', 'testi', 'about', 'pricing', 'faq', 'login', 'cart', 'location', 'form', 'promo', 'social', 'floatwa', 'langsw']
+
+const onColor = (hex) => {
+  const n = parseInt(hex.slice(1), 16)
+  const lum = 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)
+  return lum > 160 ? '#111827' : '#FFFFFF'
+}
+
+const mix = (hex, to, p) => {
+  const n = parseInt(hex.slice(1), 16)
+  const ch = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v * (1 - p) + to * p))
+  return '#' + ch.map((v) => v.toString(16).padStart(2, '0')).join('')
+}
+const readableOn = (hex, dark) => {
+  const n = parseInt(hex.slice(1), 16)
+  const lum = 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)
+  if (!dark && lum > 140) return mix(hex, 0, 0.5)
+  if (dark && lum < 110) return mix(hex, 255, 0.55)
+  return hex
+}
 
 const SimIcon = ({ d, className = 'w-5 h-5' }) => (
   <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -291,33 +311,41 @@ const SimIcon = ({ d, className = 'w-5 h-5' }) => (
   </svg>
 )
 
-function SimLogo({ kind, c, name, icon, round }) {
+function SimLogo({ kind, c, tc, name, icon, round }) {
   if (kind === 3) return null
   const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || 'U'
   const shape = kind === 0 ? 'rounded-full' : round ? 'rounded-lg' : 'rounded-none'
   return (
-    <span style={{ backgroundColor: c }} className={'inline-flex h-9 w-9 shrink-0 items-center justify-center text-white text-sm font-extrabold ' + shape}>
+    <span style={{ backgroundColor: c, color: tc }} className={'inline-flex h-9 w-9 shrink-0 items-center justify-center text-sm font-extrabold ' + shape}>
       {kind === 2 ? <SimIcon d={icon} className="w-5 h-5" /> : initials}
     </span>
   )
 }
 
-function Simulator({ t, lang }) {
+const SimLabel = ({ c, children }) => (
+  <p style={{ color: c }} className="text-xs font-bold uppercase tracking-widest">{children}</p>
+)
+
+function Simulator({ t }) {
   const s = t.sim
   const [name, setName] = useState('')
   const [type, setType] = useState(0)
   const [color, setColor] = useState(0)
+  const [custom, setCustom] = useState('#0F766E')
   const [font, setFont] = useState(0)
   const [logo, setLogo] = useState(0)
   const [layout, setLayout] = useState(0)
   const [round, setRound] = useState(true)
   const [dark, setDark] = useState(false)
   const [phone, setPhone] = useState(false)
-  const [feat, setFeat] = useState({ gallery: true, testi: true, login: false, location: true, form: false })
+  const [feat, setFeat] = useState({ gallery: true, testi: true, location: true, floatwa: true })
 
   const shown = name.trim() || s.defaultName
   const ty = s.types[type]
-  const c = SIM_COLORS[color]
+  const c = color === -1 ? custom : SIM_COLORS[color]
+  const tc = onColor(c)
+  const ct = readableOn(c, dark)
+  const colorName = color === -1 ? s.customColor + ' ' + custom.toUpperCase() : s.colors[color]
   const f = SIM_FONTS[font]
   const icon = SIM_ICONS[type]
   const pv = s.pv
@@ -330,6 +358,7 @@ function Simulator({ t, lang }) {
   const soft = dark ? '#162033' : '#F8FAFC'
   const rc = round ? 'rounded-xl' : 'rounded-none'
   const rb = round ? 'rounded-full' : 'rounded-none'
+  const rs = round ? 'rounded-lg' : 'rounded-none'
 
   const chip = (active) =>
     'px-3 py-2 rounded-lg border text-sm font-semibold transition-colors ' +
@@ -347,21 +376,22 @@ function Simulator({ t, lang }) {
       ))}
     </div>
   )
+  const toggle = (k) => setFeat({ ...feat, [k]: !feat[k] })
 
   const on = SIM_FEATURES.filter((k) => feat[k])
   const message = wa(
     s.msg(shown, ty.label, {
-      logo: s.logos[logo], color: s.colors[color], font: s.fonts[font], layout: s.layouts[layout],
+      logo: s.logos[logo], color: colorName, font: s.fonts[font], layout: s.layouts[layout],
       shape: s.shapes[round ? 0 : 1], theme: s.themes[dark ? 1 : 0], features: on.map((k) => s.features[k]).join(', '),
     }),
   )
-  const menu = [pv.menu[0], pv.menu[1], ...(feat.gallery ? [pv.menu[2]] : []), pv.menu[3]]
+  const menu = [pv.menu[0], pv.menu[1], ...(feat.about ? [pv.menu[4]] : []), ...(feat.pricing ? [pv.menu[5]] : []), ...(feat.gallery ? [pv.menu[2]] : []), pv.menu[3]]
 
   return (
     <section id="simulasi" className="bg-page py-14 md:py-20">
       <div className="max-w-6xl mx-auto px-4">
         <SectionHead label={s.label} title={s.title} desc={s.desc} />
-        <div className="grid gap-8 lg:grid-cols-[380px_1fr] items-start">
+        <div className="grid gap-8 lg:grid-cols-[400px_1fr] items-start">
           <div className="order-2 lg:order-1 bg-card border border-line rounded-2xl p-5 space-y-5">
             <label className="block">
               <span className="text-sm font-bold text-head">{s.groups.name}</span>
@@ -376,7 +406,7 @@ function Simulator({ t, lang }) {
             <Group label={s.groups.type}><Seg items={s.types.map((x) => x.label)} value={type} onChange={setType} /></Group>
             <Group label={s.groups.logo}><Seg items={s.logos} value={logo} onChange={setLogo} /></Group>
             <Group label={s.groups.color}>
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
                 {SIM_COLORS.map((col, i) => (
                   <button
                     key={col}
@@ -389,7 +419,22 @@ function Simulator({ t, lang }) {
                     className={'h-9 w-9 rounded-full border-2 transition-transform ' + (color === i ? 'border-head scale-110 ring-2 ring-offset-2 ring-offset-card ring-accent' : 'border-transparent')}
                   />
                 ))}
+                <label
+                  title={s.customColor}
+                  style={color === -1 ? { backgroundColor: custom } : undefined}
+                  className={'relative h-9 w-9 rounded-full border-2 border-dashed flex items-center justify-center cursor-pointer text-head text-lg font-bold ' + (color === -1 ? 'border-head scale-110 ring-2 ring-offset-2 ring-offset-card ring-accent' : 'border-line bg-alt')}
+                >
+                  <span style={color === -1 ? { color: tc } : undefined} aria-hidden="true">+</span>
+                  <input
+                    type="color"
+                    value={custom}
+                    onChange={(e) => { setCustom(e.target.value); setColor(-1) }}
+                    aria-label={s.customColor}
+                    className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                  />
+                </label>
               </div>
+              <p className="mt-2 text-xs text-muted">{colorName}</p>
             </Group>
             <Group label={s.groups.font}><Seg items={s.fonts} value={font} onChange={setFont} fontFn={(i) => SIM_FONTS[i].h} /></Group>
             <div className="grid grid-cols-2 gap-x-4 gap-y-5">
@@ -399,20 +444,18 @@ function Simulator({ t, lang }) {
               <Group label={s.groups.device}><Seg items={s.devices} value={phone ? 1 : 0} onChange={(i) => setPhone(i === 1)} /></Group>
             </div>
             <Group label={s.groups.features}>
-              <div className="space-y-2">
+              <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-2">
                 {SIM_FEATURES.map((k) => (
-                  <label key={k} className="flex items-center gap-3 cursor-pointer text-sm text-head font-medium">
-                    <input
-                      type="checkbox"
-                      checked={feat[k]}
-                      onChange={() => setFeat({ ...feat, [k]: !feat[k] })}
-                      className="h-5 w-5 accent-[#2271B1]"
-                    />
-                    {s.features[k]}
+                  <label
+                    key={k}
+                    className={'flex items-center gap-2.5 cursor-pointer rounded-lg border px-3 py-2 text-sm font-medium transition-colors ' + (feat[k] ? 'border-accent bg-alt text-head' : 'border-line text-head hover:bg-alt')}
+                  >
+                    <input type="checkbox" checked={!!feat[k]} onChange={() => toggle(k)} className="h-4 w-4 shrink-0 accent-[#2271B1]" />
+                    <span className="leading-tight">{s.features[k]}</span>
                   </label>
                 ))}
               </div>
-              {feat.login && <p className="mt-2 text-xs text-muted">{s.loginNote}</p>}
+              {(feat.login || feat.cart) && <p className="mt-2 text-xs text-muted">{s.loginNote}</p>}
             </Group>
             <a
               href={message}
@@ -438,116 +481,203 @@ function Simulator({ t, lang }) {
                 <span className="flex-1 min-w-0 truncate rounded-md bg-page border border-line px-3 py-1 font-mono text-xs text-muted">{slug}.com</span>
               </div>
 
-              <div style={{ fontFamily: f.b, backgroundColor: bg, color: fg }} className="max-h-[640px] overflow-y-auto overflow-x-hidden">
-                <div style={{ borderColor: line }} className="flex items-center gap-3 px-4 py-3 border-b">
-                  <SimLogo kind={logo} c={c} name={shown} icon={icon} round={round} />
-                  <span style={{ fontFamily: f.h }} className="font-extrabold text-base truncate">{shown}</span>
-                  <nav className="hidden @lg:flex ml-auto items-center gap-5 text-sm font-semibold">
-                    {menu.map((m) => <span key={m} className="opacity-80">{m}</span>)}
-                  </nav>
-                  {feat.login && (
-                    <span style={{ borderColor: c, color: c }} className={'ml-auto @lg:ml-0 shrink-0 border-2 px-3 py-1 text-xs font-bold ' + rb}>{pv.login}</span>
+              <div className="relative">
+                <div style={{ fontFamily: f.b, backgroundColor: bg, color: fg }} className="max-h-[640px] overflow-y-auto overflow-x-hidden">
+                  {feat.promo && (
+                    <div style={{ backgroundColor: tc, color: c }} className="px-4 py-1.5 text-center text-xs font-bold">{pv.promo}</div>
                   )}
-                  <span className={'@lg:hidden shrink-0 ' + (feat.login ? '' : 'ml-auto')} aria-hidden="true">
-                    <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-                  </span>
-                </div>
-
-                <div style={{ backgroundColor: c }} className={'px-5 py-10 @lg:py-14 text-white ' + (layout === 0 ? 'text-center' : 'grid @lg:grid-cols-[1.2fr_1fr] gap-6 items-center')}>
-                  <div>
-                    <h3 style={{ fontFamily: f.h }} className="text-3xl @lg:text-4xl font-extrabold break-words leading-tight">{shown}</h3>
-                    <p className={'mt-3 text-sm @lg:text-base opacity-90 ' + (layout === 0 ? 'max-w-md mx-auto' : '')}>{ty.tag}</p>
-                    <span style={{ color: c }} className={'mt-6 inline-block bg-white font-bold text-sm px-5 py-2.5 ' + rb}>{ty.cta}</span>
-                  </div>
-                  {layout === 1 && (
-                    <div className={'hidden @lg:flex aspect-[4/3] items-center justify-center bg-white/15 border border-white/25 ' + rc}>
-                      <SimIcon d={icon} className="w-16 h-16 text-white/90" />
+                  <div style={{ borderColor: line }} className="flex items-center gap-2.5 px-4 py-3 border-b">
+                    <SimLogo kind={logo} c={c} tc={tc} name={shown} icon={icon} round={round} />
+                    <span style={{ fontFamily: f.h }} className="font-extrabold text-base truncate min-w-0">{shown}</span>
+                    <nav className="hidden @lg:flex ml-auto items-center gap-4 text-sm font-semibold">
+                      {menu.map((m) => <span key={m} className="opacity-80">{m}</span>)}
+                    </nav>
+                    <div className="ml-auto @lg:ml-0 flex items-center gap-2 shrink-0">
+                      {feat.langsw && (
+                        <span style={{ borderColor: line }} className={'border px-2 py-0.5 text-[11px] font-bold ' + rs}>
+                          <b style={{ color: ct }}>ID</b> | EN
+                        </span>
+                      )}
+                      {feat.cart && (
+                        <span className="relative" aria-hidden="true">
+                          <SimIcon d={CART_PATH} className="w-6 h-6" />
+                          <span style={{ backgroundColor: c, color: tc }} className="absolute -top-1.5 -right-2 h-4 min-w-4 px-1 rounded-full text-[10px] font-bold flex items-center justify-center">2</span>
+                        </span>
+                      )}
+                      {feat.login && (
+                        <span style={{ borderColor: ct, color: ct }} className={'border-2 px-3 py-1 text-xs font-bold ' + rb}>{pv.login}</span>
+                      )}
+                      <span className="@lg:hidden" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+                      </span>
                     </div>
-                  )}
-                </div>
-
-                <div className="p-5 @lg:p-8">
-                  <p style={{ color: c }} className="text-xs font-bold uppercase tracking-widest">{pv.services}</p>
-                  <div className="mt-3 grid gap-3 @lg:grid-cols-3">
-                    {ty.items.map((it, i) => (
-                      <div key={it} style={{ borderColor: line, backgroundColor: card }} className={'border p-4 ' + rc}>
-                        <span style={{ backgroundColor: c }} className={'inline-flex h-8 w-8 items-center justify-center text-white text-sm font-bold ' + (round ? 'rounded-lg' : '')}>{i + 1}</span>
-                        <p className="mt-3 font-bold text-sm break-words">{it}</p>
-                      </div>
-                    ))}
                   </div>
 
-                  {feat.gallery && (
-                    <div className="mt-8">
-                      <p style={{ color: c }} className="text-xs font-bold uppercase tracking-widest">{pv.gallery}</p>
-                      <div className="mt-3 grid grid-cols-2 @lg:grid-cols-4 gap-2">
-                        {[0, 1, 2, 3].map((n) => (
-                          <div key={n} style={{ backgroundColor: c + (n % 2 ? '33' : '22'), color: c }} className={'aspect-square flex items-center justify-center ' + rc}>
-                            <SimIcon d={SIM_ICONS[(type + n) % 5]} className="w-8 h-8 opacity-70" />
+                  <div style={{ backgroundColor: c, color: tc }} className={'px-5 py-10 @lg:py-14 ' + (layout === 0 ? 'text-center' : 'grid @lg:grid-cols-[1.2fr_1fr] gap-6 items-center')}>
+                    <div>
+                      <h3 style={{ fontFamily: f.h }} className="text-3xl @lg:text-4xl font-extrabold break-words leading-tight">{shown}</h3>
+                      <p className={'mt-3 text-sm @lg:text-base opacity-90 ' + (layout === 0 ? 'max-w-md mx-auto' : '')}>{ty.tag}</p>
+                      <span style={{ color: c, backgroundColor: tc }} className={'mt-6 inline-block font-bold text-sm px-5 py-2.5 ' + rb}>{ty.cta}</span>
+                    </div>
+                    {layout === 1 && (
+                      <div style={{ backgroundColor: tc + '26', borderColor: tc + '40' }} className={'hidden @lg:flex aspect-[4/3] items-center justify-center border ' + rc}>
+                        <SimIcon d={icon} className="w-16 h-16 opacity-90" />
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="p-5 @lg:p-8 space-y-8">
+                    <div>
+                      <SimLabel c={ct}>{pv.services}</SimLabel>
+                      <div className="mt-3 grid gap-3 @lg:grid-cols-3">
+                        {ty.items.map((it, i) => (
+                          <div key={it} style={{ borderColor: line, backgroundColor: card }} className={'border p-4 ' + rc}>
+                            <span style={{ backgroundColor: c, color: tc }} className={'inline-flex h-8 w-8 items-center justify-center text-sm font-bold ' + rs}>{i + 1}</span>
+                            <p className="mt-3 font-bold text-sm break-words">{it}</p>
+                            {feat.cart && (
+                              <span style={{ borderColor: ct, color: ct }} className={'mt-3 inline-block border px-3 py-1 text-xs font-bold ' + rb}>{pv.add}</span>
+                            )}
                           </div>
                         ))}
                       </div>
                     </div>
-                  )}
 
-                  {feat.testi && (
-                    <div className="mt-8">
-                      <p style={{ color: c }} className="text-xs font-bold uppercase tracking-widest">{pv.testi}</p>
-                      <div className="mt-3 grid gap-3 @lg:grid-cols-2">
-                        {pv.quotes.map((q, n) => (
-                          <figure key={q} style={{ borderColor: line, backgroundColor: soft }} className={'border p-4 ' + rc}>
-                            <div style={{ color: c }} className="text-sm tracking-widest" aria-hidden="true">★★★★★</div>
-                            <blockquote className="mt-2 text-sm">“{q}”</blockquote>
-                            <figcaption className="mt-2 text-xs opacity-70">{pv.people[n]}</figcaption>
-                          </figure>
+                    {feat.about && (
+                      <div>
+                        <SimLabel c={ct}>{pv.aboutTitle}</SimLabel>
+                        <p className="mt-3 text-sm opacity-80 max-w-xl">{pv.aboutText}</p>
+                        <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+                          {pv.stats.map(([v, l]) => (
+                            <div key={l} style={{ borderColor: line, backgroundColor: soft }} className={'border py-3 ' + rc}>
+                              <p style={{ color: ct, fontFamily: f.h }} className="text-lg @lg:text-2xl font-extrabold">{v}</p>
+                              <p className="text-[11px] @lg:text-xs opacity-70">{l}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {feat.pricing && (
+                      <div>
+                        <SimLabel c={ct}>{pv.priceTitle}</SimLabel>
+                        <div className="mt-3 grid gap-3 @lg:grid-cols-3">
+                          {pv.plans.map(([n, p], i) => (
+                            <div key={n} style={{ borderColor: i === 1 ? c : line, backgroundColor: card, borderWidth: i === 1 ? 2 : 1 }} className={'relative border p-4 text-center ' + rc}>
+                              {i === 1 && (
+                                <span style={{ backgroundColor: c, color: tc }} className={'absolute -top-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 text-[10px] font-bold uppercase whitespace-nowrap ' + rb}>{pv.popular}</span>
+                              )}
+                              <p className="text-sm font-bold">{n}</p>
+                              <p style={{ color: ct, fontFamily: f.h }} className="mt-1 text-xl font-extrabold">{p}</p>
+                              <span style={i === 1 ? { backgroundColor: c, color: tc } : { borderColor: ct, color: ct }} className={'mt-3 inline-block px-4 py-1.5 text-xs font-bold ' + (i === 1 ? '' : 'border ') + rb}>{pv.choose}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {feat.gallery && (
+                      <div>
+                        <SimLabel c={ct}>{pv.gallery}</SimLabel>
+                        <div className="mt-3 grid grid-cols-2 @lg:grid-cols-4 gap-2">
+                          {[0, 1, 2, 3].map((n) => (
+                            <div key={n} style={{ backgroundColor: c + (n % 2 ? '33' : '22'), color: ct }} className={'aspect-square flex items-center justify-center ' + rc}>
+                              <SimIcon d={SIM_ICONS[(type + n) % 5]} className="w-8 h-8 opacity-70" />
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {feat.testi && (
+                      <div>
+                        <SimLabel c={ct}>{pv.testi}</SimLabel>
+                        <div className="mt-3 grid gap-3 @lg:grid-cols-2">
+                          {pv.quotes.map((q, n) => (
+                            <figure key={q} style={{ borderColor: line, backgroundColor: soft }} className={'border p-4 ' + rc}>
+                              <div style={{ color: ct }} className="text-sm tracking-widest" aria-hidden="true">★★★★★</div>
+                              <blockquote className="mt-2 text-sm">“{q}”</blockquote>
+                              <figcaption className="mt-2 text-xs opacity-70">{pv.people[n]}</figcaption>
+                            </figure>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {feat.faq && (
+                      <div>
+                        <SimLabel c={ct}>{pv.faqTitle}</SimLabel>
+                        <div className="mt-3 space-y-2">
+                          {pv.faqs.map(([q, ans], i) => (
+                            <div key={q} style={{ borderColor: line, backgroundColor: soft }} className={'border px-4 py-3 ' + rc}>
+                              <div className="flex items-center justify-between gap-3 text-sm font-bold">
+                                <span>{q}</span>
+                                <span style={{ color: ct }} aria-hidden="true">{i === 0 ? '–' : '+'}</span>
+                              </div>
+                              {i === 0 && <p className="mt-1.5 text-xs opacity-75">{ans}</p>}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {feat.login && (
+                      <div style={{ borderColor: c }} className={'border-2 border-dashed p-4 flex flex-wrap items-center gap-3 ' + rc}>
+                        <div className="flex-1 min-w-[160px]">
+                          <p style={{ fontFamily: f.h }} className="font-extrabold text-sm">{pv.member}</p>
+                          <p className="text-xs opacity-70 mt-0.5">{pv.memberDesc}</p>
+                        </div>
+                        <span style={{ backgroundColor: c, color: tc }} className={'text-xs font-bold px-4 py-2 ' + rb}>{pv.login}</span>
+                      </div>
+                    )}
+
+                    {feat.location && (
+                      <div>
+                        <SimLabel c={ct}>{pv.loc}</SimLabel>
+                        <div className="mt-3 grid gap-3 @lg:grid-cols-2">
+                          <div style={{ backgroundColor: c + '22', color: ct }} className={'h-32 flex items-center justify-center ' + rc}>
+                            <svg viewBox="0 0 24 24" className="w-9 h-9" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5Z" /></svg>
+                          </div>
+                          <div className="text-sm self-center">
+                            <p className="font-bold">{pv.addr}</p>
+                            <p className="mt-1 opacity-70">{pv.hours}</p>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {feat.form && (
+                      <div style={{ borderColor: line, backgroundColor: soft }} className={'border p-4 space-y-2 ' + rc}>
+                        <p style={{ fontFamily: f.h }} className="font-extrabold text-sm">{pv.formTitle}</p>
+                        <div style={{ borderColor: line, backgroundColor: card }} className={'border px-3 py-2 text-xs opacity-70 ' + rs}>{pv.fName}</div>
+                        <div style={{ borderColor: line, backgroundColor: card }} className={'border px-3 py-2 pb-6 text-xs opacity-70 ' + rs}>{pv.fMsg}</div>
+                        <span style={{ backgroundColor: c, color: tc }} className={'inline-block text-xs font-bold px-5 py-2 ' + rb}>{pv.fSend}</span>
+                      </div>
+                    )}
+
+                    <span className={'inline-flex items-center gap-2 bg-[#25D366] text-[#163A6B] font-bold text-sm px-4 py-2.5 ' + rc}>
+                      <WaIcon className="w-4 h-4" /> {s.wa}
+                    </span>
+                  </div>
+
+                  <div style={{ borderColor: line }} className="border-t px-5 py-4 text-xs flex flex-wrap items-center gap-3">
+                    <SimLogo kind={logo} c={c} tc={tc} name={shown} icon={icon} round={round} />
+                    <span className="opacity-70 truncate min-w-0 flex-1">© 2026 {shown}. {pv.rights}</span>
+                    {feat.social && (
+                      <span className="flex items-center gap-2" title={pv.follow}>
+                        {SOCIALS.map((x) => (
+                          <span key={x.name} style={{ backgroundColor: c, color: tc }} className="h-7 w-7 rounded-full inline-flex items-center justify-center" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d={x.path} /></svg>
+                          </span>
                         ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {feat.login && (
-                    <div style={{ borderColor: c }} className={'mt-8 border-2 border-dashed p-4 flex flex-wrap items-center gap-3 ' + rc}>
-                      <div className="flex-1 min-w-[160px]">
-                        <p style={{ fontFamily: f.h }} className="font-extrabold text-sm">{pv.member}</p>
-                        <p className="text-xs opacity-70 mt-0.5">{pv.memberDesc}</p>
-                      </div>
-                      <span style={{ backgroundColor: c }} className={'text-white text-xs font-bold px-4 py-2 ' + rb}>{pv.login}</span>
-                    </div>
-                  )}
-
-                  {feat.location && (
-                    <div className="mt-8">
-                      <p style={{ color: c }} className="text-xs font-bold uppercase tracking-widest">{pv.loc}</p>
-                      <div className="mt-3 grid gap-3 @lg:grid-cols-2">
-                        <div style={{ backgroundColor: c + '22', color: c }} className={'h-32 flex items-center justify-center ' + rc}>
-                          <svg viewBox="0 0 24 24" className="w-9 h-9" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5Z" /></svg>
-                        </div>
-                        <div className="text-sm self-center">
-                          <p className="font-bold">{pv.addr}</p>
-                          <p className="mt-1 opacity-70">{pv.hours}</p>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  {feat.form && (
-                    <div style={{ borderColor: line, backgroundColor: soft }} className={'mt-8 border p-4 space-y-2 ' + rc}>
-                      <p style={{ fontFamily: f.h }} className="font-extrabold text-sm">{pv.formTitle}</p>
-                      <div style={{ borderColor: line, backgroundColor: card }} className={'border px-3 py-2 text-xs opacity-70 ' + (round ? 'rounded-lg' : '')}>{pv.fName}</div>
-                      <div style={{ borderColor: line, backgroundColor: card }} className={'border px-3 py-2 pb-6 text-xs opacity-70 ' + (round ? 'rounded-lg' : '')}>{pv.fMsg}</div>
-                      <span style={{ backgroundColor: c }} className={'inline-block text-white text-xs font-bold px-5 py-2 ' + rb}>{pv.fSend}</span>
-                    </div>
-                  )}
-
-                  <span className={'mt-8 inline-flex items-center gap-2 bg-[#25D366] text-[#163A6B] font-bold text-sm px-4 py-2.5 ' + rc}>
-                    <WaIcon className="w-4 h-4" /> {s.wa}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                {feat.floatwa && (
+                  <span className="pointer-events-none absolute bottom-3 right-3 h-11 w-11 rounded-full bg-[#25D366] text-[#163A6B] shadow-lg inline-flex items-center justify-center" aria-hidden="true">
+                    <WaIcon className="w-6 h-6" />
                   </span>
-                </div>
-
-                <div style={{ borderColor: line }} className="border-t px-5 py-4 text-xs opacity-70 flex items-center gap-2">
-                  <SimLogo kind={logo === 3 ? 3 : logo} c={c} name={shown} icon={icon} round={round} />
-                  <span className="truncate">© 2026 {shown}. {pv.rights}</span>
-                </div>
+                )}
               </div>
             </div>
           </div>
@@ -798,7 +928,7 @@ export default function App() {
       <main>
         <Hero t={t} />
         <Portfolio t={t} />
-        <Simulator t={t} lang={lang} />
+        <Simulator t={t} />
         <Pricing t={t} />
         <Workflow t={t} />
         <FAQ t={t} />
