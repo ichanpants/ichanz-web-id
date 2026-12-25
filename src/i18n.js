@@ -19,7 +19,8 @@ export const T = {
       cta2: 'Lihat Portofolio',
       trust: 'Proses Cepat • Desain Responsif • Siap Online',
       bubble: 'Halo! Ceritain dulu usahamu, nanti kita cari bentuk website yang pas.',
-      mascotAlt: 'Maskot Ichan Mini Dev membawa laptop ichanz.web.id dan es kopi',
+      mascotAlt: 'Ichan Mini Dev bersama avatar Roblox versinya',
+      webTag: 'JASA', webTitle: 'Buat Website', webFrom: 'Mulai Rp 500 ribu', classTag: 'BARU', classTitle: 'Kelas Game Roblox', classFrom: 'Mulai Rp 75 ribu / sesi',
       tag: 'MOBILE READY',
       stats: [
         ['5', 'website nyata sudah online'],
@@ -143,7 +144,8 @@ export const T = {
       cta2: 'See the work',
       trust: 'Fast Turnaround • Responsive Design • Live Online',
       bubble: 'Hi! Tell me about your business first, then we will find the right kind of website.',
-      mascotAlt: 'Ichan Mini Dev mascot holding an ichanz.web.id laptop and an iced coffee',
+      mascotAlt: 'Ichan Mini Dev next to a matching Roblox avatar',
+      webTag: 'SERVICE', webTitle: 'Get a Website', webFrom: 'From $30', classTag: 'NEW', classTitle: 'Roblox Game Class', classFrom: 'From Rp 75,000 / session',
       tag: 'MOBILE READY',
       stats: [
         ['5', 'real websites already live'],

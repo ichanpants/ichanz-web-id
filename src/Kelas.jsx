@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { wa, WaIcon, Tag } from './ui.jsx'
+import { isHoliday } from './holiday.js'
+import { Lights, Snow } from './Xmas.jsx'
 
 const PAKET = [
   {
@@ -22,6 +24,7 @@ const USIA = [
 ]
 
 const TERMS_URL = '/kelas/syarat-ketentuan/'
+const GAME_URL = 'https://www.roblox.com/games/77837052467399'
 
 function PaketCard({ p }) {
   return (
@@ -83,26 +86,77 @@ function Daftar() {
   )
 }
 
-export function KelasPage() {
+function Banner() {
+  const xmas = isHoliday()
   return (
-    <>
-      <section className="relative overflow-hidden">
-        <div className="hero-bg absolute inset-0 pointer-events-none" aria-hidden="true" />
-        <div className="relative max-w-6xl mx-auto px-4 py-12 md:py-20 grid md:grid-cols-[1.4fr_1fr] gap-8 items-center">
-          <div>
-            <Tag className="bg-navy text-white">{'</> KELAS VIBE CODING'}</Tag>
-            <h1 className="mt-4 text-4xl md:text-5xl font-extrabold text-head leading-tight">Bikin Game Roblox Pakai AI</h1>
-            <p className="mt-4 text-lg text-body">Dari Nol Sampai Jadi • Harga Negotiable</p>
+    <section className="relative overflow-hidden bg-[#0B1B33] text-white">
+      {xmas && <Lights />}
+      <div className="relative lg:min-h-[600px] flex flex-col lg:justify-center">
+        <img
+          src={xmas ? '/banner-nataru.webp' : '/duo.webp'}
+          alt="Ichan Mini Dev dan avatar Roblox versinya"
+          width="1344"
+          height="756"
+          fetchPriority="high"
+          className={xmas
+            ? 'w-full aspect-[4/3] sm:aspect-video object-cover object-right lg:absolute lg:inset-0 lg:h-full lg:aspect-auto'
+            : 'w-full max-w-md mx-auto mt-8 rounded-3xl lg:absolute lg:mt-0 lg:right-[8%] lg:top-1/2 lg:-translate-y-1/2'}
+        />
+        {xmas && <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#0B1B33] via-[#0B1B33]/75 via-40% to-transparent to-65%" aria-hidden="true" />}
+        {xmas && <Snow />}
+        <div className="relative w-full max-w-6xl mx-auto px-4 py-8 lg:py-14">
+          <div className="lg:max-w-lg">
+            <Tag className="bg-navy text-white border border-white/30">{'</> KELAS VIBE CODING'}</Tag>
+            <h1 className="mt-4 text-4xl md:text-5xl font-extrabold leading-tight">Bikin Game Roblox Pakai AI</h1>
+            <p className="mt-4 text-lg text-white/85">Dari Nol Sampai Jadi • Harga Negotiable</p>
             <div className="mt-7 flex flex-col sm:flex-row gap-3">
-              <a href="#paket" className="inline-flex items-center justify-center border-2 border-head text-head font-bold px-6 py-3.5 rounded-xl hover:bg-head hover:text-page">Lihat Paket ↓</a>
               <a href={wa('Halo ichanz.web.id, saya mau tanya Kelas Vibe Coding Game Roblox.')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-dark text-navy font-extrabold px-6 py-3.5 rounded-xl">
                 <WaIcon /> Tanya via WhatsApp
               </a>
+              <a href="#paket" className="inline-flex items-center justify-center border-2 border-white font-bold px-6 py-3.5 rounded-xl hover:bg-white hover:text-navy">Lihat Paket ↓</a>
             </div>
+            {xmas && (
+              <a href="/#harga" className="mt-6 inline-block rounded-2xl bg-[#B3261E] px-4 py-2.5 text-sm font-bold shadow-lg">
+                🎄 Promo Nataru: jasa website mulai Rp 399 ribu, sampai 10 Januari →
+              </a>
+            )}
           </div>
-          <img src="/mascot.jpg" alt="Maskot Ichan Mini Dev siap mengajar" width="400" height="400" className="w-full max-w-[280px] md:max-w-none mx-auto rounded-3xl border-2 border-navy" />
         </div>
-      </section>
+      </div>
+    </section>
+  )
+}
+
+function Contoh() {
+  return (
+    <section className="pb-14 md:pb-20">
+      <div className="max-w-4xl mx-auto px-4">
+        <h2 className="text-2xl md:text-3xl font-extrabold text-head">Contoh Game Buatan Mentor</h2>
+        <article className="mt-6 bg-card border-2 border-navy hard-shadow rounded-2xl overflow-hidden grid md:grid-cols-2">
+          <a href={GAME_URL} target="_blank" rel="noopener noreferrer" aria-label="Buka Dumpling Run and Punch di Roblox">
+            <img src="/game-dumpling.webp" alt="Sampul game Dumpling Run and Punch" width="768" height="432" loading="lazy" className="w-full h-full object-cover" />
+          </a>
+          <div className="p-6">
+            <Tag className="bg-wa text-navy">BISA DIMAINKAN</Tag>
+            <h3 className="mt-3 text-xl font-extrabold text-head">Dumpling Run and Punch</h3>
+            <p className="mt-2 text-sm text-body">Pukul biar makin kuat, lari biar makin cepat, kumpulkan dumpling lucu, lalu kabur dari monsternya.</p>
+            <ul className="mt-3 space-y-1 text-sm text-muted">
+              <li>7 stage untuk dijelajahi</li>
+              <li>42 dumpling untuk dikoleksi</li>
+              <li>Upgrade alat latihan dan bangun peternakan dumpling</li>
+            </ul>
+            <a href={GAME_URL} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center justify-center bg-navy text-white font-bold px-6 py-3 rounded-xl">Mainkan di Roblox →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  )
+}
+
+export function KelasPage() {
+  return (
+    <>
+      <Banner />
 
       <section id="paket" className="py-14 md:py-20">
         <div className="max-w-4xl mx-auto px-4">
@@ -123,6 +177,8 @@ export function KelasPage() {
           <p className="mt-4 text-sm text-muted">*Biaya negotiable • Wajib laptop/PC</p>
         </div>
       </section>
+
+      <Contoh />
 
       <section className="bg-alt border-y border-line py-14 md:py-20">
         <div className="max-w-4xl mx-auto px-4">

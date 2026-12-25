@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { T, WA_DISPLAY } from './i18n.js'
 import { wa, WaIcon, Tag } from './ui.jsx'
 import { HOLIDAY, isHoliday } from './holiday.js'
-import { Lights, Snow, SantaHat, Bubble } from './Xmas.jsx'
+import { Lights, Snow, Bubble } from './Xmas.jsx'
 import { KelasPage, TermsPage } from './Kelas.jsx'
 
 const PORTFOLIO = [
@@ -171,20 +171,19 @@ function Hero({ t, promo }) {
           <p className="mt-5 text-xs font-mono font-bold text-accent">{h.trust}</p>
         </div>
 
-        <div className={'relative max-w-md w-full mx-auto lg:max-w-none pb-10' + (promo ? ' pt-[92px]' : '')}>
+        <div className={'relative max-w-md w-full mx-auto lg:max-w-none' + (promo ? ' pt-[92px]' : '')}>
           {promo && <Bubble messages={promo.bubbles} />}
           <div className="relative rounded-3xl bg-panel border-2 border-navy hard-shadow overflow-hidden">
             <div className="absolute inset-0 dot-grid opacity-70" aria-hidden="true" />
             <div className={'relative' + (promo ? ' mascot-bob' : '')}>
               <img
-                src="/mascot.jpg"
+                src={promo ? '/duo-nataru.webp' : '/duo.webp'}
                 alt={h.mascotAlt}
-                width="600"
-                height="600"
+                width="1024"
+                height="1024"
                 className="relative w-full h-auto mix-blend-multiply"
                 fetchPriority="high"
               />
-              {promo && <SantaHat />}
             </div>
             <Tag className="absolute top-3 left-3 bg-navy text-white">{h.tag}</Tag>
           </div>
@@ -196,22 +195,18 @@ function Hero({ t, promo }) {
             {h.bubble}
           </div>}
 
-          <a
-            href="https://divianda.my.id"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="absolute bottom-0 -left-1 sm:-left-5 w-[52%] rounded-xl overflow-hidden border border-line bg-card shadow-xl -rotate-3 hover:rotate-0 hover:-translate-y-1 transition-transform"
-            aria-label="divianda.my.id"
-          >
-            <div className="flex items-center gap-1.5 px-2.5 py-1.5 border-b border-line bg-alt">
-              <span className="w-2 h-2 rounded-full bg-red-400" />
-              <span className="w-2 h-2 rounded-full bg-yellow-400" />
-              <span className="w-2 h-2 rounded-full bg-green-400" />
-              <span className="ml-1.5 font-mono text-[10px] text-muted truncate">divianda.my.id</span>
-              <span className="ml-auto font-mono text-[9px] font-bold bg-wa text-navy rounded px-1">LIVE</span>
-            </div>
-            <img src="/portfolio-divianda-full.webp" alt="" loading="lazy" className="w-full aspect-[16/10] object-cover object-top" />
-          </a>
+          <div className="mt-4 grid grid-cols-2 gap-3">
+            <a href="#harga" className="rounded-2xl border-2 border-line bg-card p-3.5 sm:p-4 hover:border-navy transition-colors">
+              <span className="block font-mono text-[10px] font-bold text-accent">{h.webTag}</span>
+              <span className="mt-1 block font-extrabold text-head leading-snug">{h.webTitle}</span>
+              <span className="mt-1 block text-xs text-muted">{promo ? promo.webFrom : h.webFrom} →</span>
+            </a>
+            <a href="/kelas/" className="rounded-2xl border-2 border-navy bg-card hard-shadow p-3.5 sm:p-4">
+              <span className="inline-block font-mono text-[10px] font-bold bg-wa text-navy rounded px-1.5">{h.classTag}</span>
+              <span className="mt-1 block font-extrabold text-head leading-snug">{h.classTitle}</span>
+              <span className="mt-1 block text-xs text-muted">{h.classFrom} →</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

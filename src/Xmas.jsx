@@ -33,17 +33,6 @@ export function Snow() {
   )
 }
 
-export function SantaHat() {
-  return (
-    <svg viewBox="0 0 200 110" className="absolute left-[33%] top-0 w-[34%] h-auto -rotate-3 drop-shadow-md" aria-hidden="true">
-      <path d="M28 88 C 36 34, 82 4, 122 10 C 156 15, 176 34, 184 66 C 164 50, 150 48, 142 52 C 156 64, 164 76, 168 88 Z" fill="#C62828" />
-      <path d="M122 10 C 150 20, 160 34, 142 52 C 150 48, 164 50, 184 66 C 176 34, 156 15, 122 10 Z" fill="#A71F1F" />
-      <rect x="18" y="80" width="160" height="28" rx="14" fill="#FFFFFF" stroke="#E5E7EB" strokeWidth="2" />
-      <circle cx="184" cy="70" r="14" fill="#FFFFFF" stroke="#E5E7EB" strokeWidth="2" />
-    </svg>
-  )
-}
-
 export function Bubble({ messages }) {
   const [i, setI] = useState(0)
   useEffect(() => {
