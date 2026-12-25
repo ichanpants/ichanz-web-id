@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
-import { T, WA_NUMBER, WA_DISPLAY } from './i18n.js'
-
-const wa = (text) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`
+import { T, WA_DISPLAY } from './i18n.js'
+import { wa, WaIcon, Tag } from './ui.jsx'
+import { HOLIDAY, isHoliday } from './holiday.js'
+import { Lights, Snow, SantaHat, Bubble } from './Xmas.jsx'
+import { KelasPage, TermsPage } from './Kelas.jsx'
 
 const PORTFOLIO = [
   { domain: 'divianda.my.id', url: 'https://divianda.my.id', img: '/portfolio-divianda-full.webp' },
@@ -10,12 +12,6 @@ const PORTFOLIO = [
   { domain: 'rahmabakery.my.id', url: 'https://rahmabakery.my.id', img: '/portfolio-rahmabakery-full.webp' },
   { domain: 'bmjtransindo.biz.id', url: 'https://bmjtransindo.biz.id', img: '/portfolio-bmjtransindo-full.webp' },
 ]
-
-const WaIcon = ({ className = 'w-5 h-5' }) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24s8.24 3.7 8.24 8.24-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z" />
-  </svg>
-)
 
 const SunIcon = () => (
   <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -27,12 +23,6 @@ const MoonIcon = () => (
   <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
   </svg>
-)
-
-const Tag = ({ children, className = '' }) => (
-  <span className={`inline-block font-mono text-[11px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-md ${className}`}>
-    {children}
-  </span>
 )
 
 const SectionHead = ({ label, title, desc }) => (
@@ -65,30 +55,32 @@ function FlagEN() {
   )
 }
 
-function Navbar({ t, lang, setLang, dark, setDark }) {
+function Navbar({ t, lang, setLang, dark, setDark, sub }) {
+  const home = sub ? '/' : ''
   const links = [
-    [t.nav.work, '#portofolio'],
-    [t.nav.sim, '#simulasi'],
-    [t.nav.pricing, '#harga'],
-    [t.nav.flow, '#alur'],
-    [t.nav.faq, '#faq'],
+    [t.nav.work, home + '#portofolio'],
+    [t.nav.sim, home + '#simulasi'],
+    [t.nav.pricing, home + '#harga'],
+    [t.nav.flow, home + '#alur'],
+    [t.nav.faq, home + '#faq'],
+    [t.nav.kelas, '/kelas/'],
   ]
   const iconBtn =
     'h-9 w-9 inline-flex items-center justify-center rounded-lg border border-line text-head hover:bg-alt transition-colors'
   return (
     <header className="sticky top-0 z-40 bg-page/90 backdrop-blur border-b border-line">
       <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
-        <a href="#top" className="flex items-center gap-2 font-extrabold text-head text-base sm:text-lg shrink-0">
+        <a href={sub ? '/' : '#top'} className="flex items-center gap-2 font-extrabold text-head text-base sm:text-lg shrink-0">
           <span className="font-mono text-accent text-sm bg-alt border border-line rounded px-1.5 py-0.5">&lt;/&gt;</span>
           ichanz.web.id
         </a>
-        <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-head">
+        <nav className="hidden lg:flex items-center gap-5 text-sm font-semibold text-head">
           {links.map(([l, h]) => (
             <a key={h} href={h} className="hover:text-accent transition-colors">{l}</a>
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <button
+          {!sub && <button
             type="button"
             onClick={() => setLang(lang === 'id' ? 'en' : 'id')}
             aria-label={t.ui.lang}
@@ -101,7 +93,7 @@ function Navbar({ t, lang, setLang, dark, setDark }) {
             <span className={'inline-flex items-center gap-1 ' + (lang === 'en' ? 'text-accent' : 'opacity-50 grayscale')}>
               <FlagEN /><span className="hidden min-[400px]:inline">EN</span>
             </span>
-          </button>
+          </button>}
           <button type="button" onClick={() => setDark(!dark)} aria-label={t.ui.theme} className={iconBtn}>
             {dark ? <SunIcon /> : <MoonIcon />}
           </button>
@@ -120,11 +112,17 @@ function Navbar({ t, lang, setLang, dark, setDark }) {
   )
 }
 
-function Hero({ t }) {
-  const h = t.hero
+function Hero({ t, promo }) {
+  const h = promo ? { ...t.hero, h1b: promo.h1b, stats: [...t.hero.stats.slice(0, 2), promo.stat] } : t.hero
   return (
     <section id="top" className="relative overflow-hidden">
-      <div className="hero-bg absolute inset-0 pointer-events-none" aria-hidden="true" />
+      <div className={'hero-bg absolute inset-0 pointer-events-none' + (promo ? ' hero-xmas' : '')} aria-hidden="true" />
+      {promo && <><Snow /><Lights /></>}
+      {promo && (
+        <a href="#harga" className="relative z-10 block mx-4 sm:mx-auto sm:w-fit mt-8 rounded-2xl sm:rounded-full bg-[#B3261E] text-white text-center text-sm font-bold px-5 py-2.5 shadow-lg">
+          🎄 {promo.banner} <span className="block sm:inline font-medium opacity-90">• {promo.until}</span>
+        </a>
+      )}
       <div className="relative z-10 max-w-6xl mx-auto px-4 pt-10 pb-12 md:pt-16 md:pb-20 grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-center">
         <div>
           <p className="inline-flex items-center gap-2 font-mono text-xs font-bold text-muted">
@@ -173,26 +171,30 @@ function Hero({ t }) {
           <p className="mt-5 text-xs font-mono font-bold text-accent">{h.trust}</p>
         </div>
 
-        <div className="relative max-w-md w-full mx-auto lg:max-w-none pb-10">
+        <div className={'relative max-w-md w-full mx-auto lg:max-w-none pb-10' + (promo ? ' pt-[92px]' : '')}>
+          {promo && <Bubble messages={promo.bubbles} />}
           <div className="relative rounded-3xl bg-panel border-2 border-navy hard-shadow overflow-hidden">
             <div className="absolute inset-0 dot-grid opacity-70" aria-hidden="true" />
-            <img
-              src="/mascot.jpg"
-              alt={h.mascotAlt}
-              width="600"
-              height="600"
-              className="relative w-full h-auto mix-blend-multiply"
-              fetchPriority="high"
-            />
+            <div className={'relative' + (promo ? ' mascot-bob' : '')}>
+              <img
+                src="/mascot.jpg"
+                alt={h.mascotAlt}
+                width="600"
+                height="600"
+                className="relative w-full h-auto mix-blend-multiply"
+                fetchPriority="high"
+              />
+              {promo && <SantaHat />}
+            </div>
             <Tag className="absolute top-3 left-3 bg-navy text-white">{h.tag}</Tag>
           </div>
 
-          <div className="absolute -top-3 right-0 sm:-right-3 max-w-[58%] bg-card border border-line rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-[12px] sm:text-sm text-body shadow-lg floaty rotate-2">
+          {!promo && <div className="absolute -top-3 right-0 sm:-right-3 max-w-[58%] bg-card border border-line rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-[12px] sm:text-sm text-body shadow-lg floaty rotate-2">
             <span className="flex items-center gap-1.5 font-mono text-[10px] font-bold text-accent mb-1">
               <WaIcon className="w-3 h-3 text-wa" /> ichanz
             </span>
             {h.bubble}
-          </div>
+          </div>}
 
           <a
             href="https://divianda.my.id"
@@ -687,12 +689,13 @@ function Simulator({ t }) {
   )
 }
 
-function Pricing({ t }) {
-  const p = t.pricing
+function Pricing({ t, promo }) {
+  const p = promo ? { ...t.pricing, note: promo.note, plans: t.pricing.plans.map((pl, i) => ({ ...pl, ...promo.plans[i] })) } : t.pricing
   return (
     <section id="harga" className="py-14 md:py-20">
       <div className="max-w-6xl mx-auto px-4">
         <SectionHead label={p.label} title={p.title} />
+        {promo && <p className="-mt-6 mb-8 inline-block rounded-full bg-[#B3261E] text-white text-sm font-bold px-4 py-1.5">🎁 {promo.badge} • {promo.until}</p>}
         <div className="grid gap-6 md:grid-cols-3 items-stretch">
           {p.plans.map((pl, i) => {
             const featured = i === 0
@@ -707,7 +710,8 @@ function Pricing({ t }) {
                   <h3 className="text-xl font-extrabold text-head">{pl.name}</h3>
                   {featured && <Tag className="bg-navy text-white">{p.popular}</Tag>}
                 </div>
-                <p className="mt-3 text-2xl md:text-[1.7rem] font-extrabold text-head leading-tight">{pl.price}</p>
+                {pl.was && <p className="mt-3 text-sm text-muted line-through">{pl.was}</p>}
+                <p className={(pl.was ? '' : 'mt-3 ') + 'text-2xl md:text-[1.7rem] font-extrabold text-head leading-tight'}>{pl.price}</p>
                 <p className="font-mono text-sm font-bold text-accent">{pl.alt}</p>
                 <p className="mt-3 text-sm text-muted"><span className="font-semibold text-body">{p.forLabel}</span> {pl.for}</p>
                 <ul className="mt-5 space-y-2.5 flex-1">
@@ -730,6 +734,24 @@ function Pricing({ t }) {
           })}
         </div>
         <p className="mt-6 text-xs sm:text-sm text-muted max-w-3xl">{p.note}</p>
+      </div>
+    </section>
+  )
+}
+
+function KelasTeaser({ t }) {
+  const k = t.kelas
+  return (
+    <section id="kelas" className="pb-14 md:pb-20">
+      <div className="max-w-6xl mx-auto px-4">
+        <div className="rounded-2xl border-2 border-navy bg-card hard-shadow p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-5">
+          <div className="flex-1">
+            <Tag className="bg-alt text-accent">{'</> ' + k.badge}</Tag>
+            <h2 className="mt-3 text-2xl md:text-3xl font-extrabold text-head">{k.title}</h2>
+            <p className="mt-2 text-muted">{k.desc}</p>
+          </div>
+          <a href="/kelas/" className="inline-flex items-center justify-center bg-navy text-white font-bold px-6 py-3.5 rounded-xl">{k.cta} →</a>
+        </div>
       </div>
     </section>
   )
@@ -850,7 +872,13 @@ function Footer({ t, lang }) {
   return (
     <footer className="bg-navy border-t border-white/10 text-white/80 text-sm">
       <div className="max-w-6xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-        <p>{t.footer.copy}</p>
+        <div>
+          <p>{t.footer.copy}</p>
+          <p className="mt-1.5 flex flex-wrap justify-center md:justify-start gap-x-4 font-semibold">
+            <a href="/kelas/" className="hover:text-white underline underline-offset-4">{t.kelas.title}</a>
+            <a href="/kelas/syarat-ketentuan/" className="hover:text-white underline underline-offset-4">{t.kelas.terms}</a>
+          </p>
+        </div>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a
             href="mailto:mochtarichan@gmail.com"
@@ -905,17 +933,23 @@ const initialLang = () => {
 }
 const initialDark = () => document.documentElement.classList.contains('dark')
 
+// Halaman statis: /, /kelas/, /kelas/syarat-ketentuan/
+const PAGE = location.pathname.includes('syarat-ketentuan') ? 'terms' : location.pathname.startsWith('/kelas') ? 'kelas' : 'home'
+
 export default function App() {
   const [lang, setLang] = useState(initialLang)
   const [dark, setDark] = useState(initialDark)
-  const t = T[lang]
+  const sub = PAGE !== 'home'
+  const t = T[sub ? 'id' : lang]
+  const promo = !sub && isHoliday() ? HOLIDAY[lang] : null
 
   useEffect(() => {
+    if (sub) return
     document.documentElement.lang = lang
     document.title = t.meta.title
     document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.desc)
     localStorage.setItem('lang', lang)
-  }, [lang, t])
+  }, [lang, t, sub])
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark)
@@ -924,17 +958,24 @@ export default function App() {
 
   return (
     <div className="overflow-x-hidden">
-      <Navbar t={t} lang={lang} setLang={setLang} dark={dark} setDark={setDark} />
+      <Navbar t={t} lang={lang} setLang={setLang} dark={dark} setDark={setDark} sub={sub} />
       <main>
-        <Hero t={t} />
-        <Portfolio t={t} />
-        <Simulator t={t} />
-        <Pricing t={t} />
-        <Workflow t={t} />
-        <FAQ t={t} />
-        <CtaBanner t={t} />
+        {PAGE === 'kelas' && <KelasPage />}
+        {PAGE === 'terms' && <TermsPage />}
+        {PAGE === 'home' && (
+          <>
+            <Hero t={t} promo={promo} />
+            <Portfolio t={t} />
+            <Simulator t={t} />
+            <Pricing t={t} promo={promo} />
+            <KelasTeaser t={t} />
+            <Workflow t={t} />
+            <FAQ t={t} />
+            <CtaBanner t={t} />
+          </>
+        )}
       </main>
-      <Footer t={t} lang={lang} />
+      <Footer t={t} lang={sub ? 'id' : lang} />
       <FloatingWA t={t} />
     </div>
   )

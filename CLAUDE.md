@@ -128,3 +128,5 @@ Catatan untuk maskot: jika background gambar maskot belum transparan, samakan wa
 - **Footer**: ikon Instagram/TikTok/Facebook ke `@ichanpants` (tanpa teks handle), counter pengunjung via abacus.jasoncameron.dev (namespace `ichanz.web.id`).
 - **Toggle bahasa** memakai bendera SVG (ID/EN).
 - **Portofolio** kini 5 situs: divianda.my.id, englizilla.id, bluecourse.web.id (pindah dari bluecourse.vercel.app), rahmabakery.my.id, bmjtransindo.biz.id. Kartu menampilkan screenshot panjang halaman (`public/portfolio-*-full.webp`, lebar 900px, maks ±3000px tinggi) yang bisa di-scroll di dalam kartu; klik membuka situs di tab baru. Screenshot diambil dengan puppeteer-core + Edge headless (viewport 1280px); ambil ulang bila tampilan situs berubah.
+- **Kelas Vibe Coding Roblox**: `/kelas/` dan `/kelas/syarat-ketentuan/` (Vite multi-page, komponen di `src/Kelas.jsx`, bahasa Indonesia saja). Claude hanya untuk 18+, jadi materi anak/remaja tidak boleh mengarahkan mereka membuat akun Claude.
+- **Promo & tema Nataru** (`src/holiday.js`, `src/Xmas.jsx`) aktif sampai 10 Januari 2027 WIB lalu mati otomatis: Starter Rp 399.000, Bisnis & Web App diskon 10%.

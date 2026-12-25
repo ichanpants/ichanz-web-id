@@ -85,3 +85,25 @@ body { @apply font-sans text-body bg-page overflow-x-hidden antialiased; transit
     radial-gradient(60% 90% at 100% 0%, rgba(34, 113, 177, 0.75), transparent 70%),
     radial-gradient(40% 70% at 0% 100%, rgba(37, 211, 102, 0.18), transparent 70%);
 }
+
+/* Tema Natal & Tahun Baru */
+.hero-xmas::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(40% 45% at 8% 12%, rgba(179, 38, 30, 0.14), transparent 70%),
+    radial-gradient(35% 40% at 95% 85%, rgba(21, 128, 61, 0.16), transparent 70%);
+}
+.lights { position: relative; z-index: 10; display: flex; gap: 26px; justify-content: center; overflow: hidden; height: 20px; border-top: 2px solid rgba(21, 94, 58, 0.7); }
+.lights span { flex: none; width: 9px; height: 13px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+.flake { position: absolute; top: -12px; border-radius: 50%; background: #8EC5F0; opacity: .7; display: none; }
+.dark .flake { background: #FFFFFF; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes snow { to { transform: translate(24px, 110vh) } }
+  @keyframes twinkle { 50% { opacity: .35 } }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(0) } 50% { transform: translateY(-8px) rotate(.8deg) } }
+  @keyframes popin { from { opacity: 0; transform: translateY(6px) } }
+  .flake { display: block; animation: snow linear infinite; }
+  .lights span { animation: twinkle 1.6s ease-in-out infinite; }
+  .mascot-bob { animation: bob 3.2s ease-in-out infinite; }
+  .pop-in { animation: popin .45s ease-out; }
+}

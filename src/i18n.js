@@ -7,7 +7,8 @@ export const T = {
       title: 'ichanz.web.id — Jasa Pembuatan Website Mulai Rp 500 Ribu',
       desc: 'Jasa pembuatan website rapi, responsif, dan siap online mulai Rp 500 ribu (± USD 30) untuk UMKM, bisnis lokal, dan personal brand. Konsultasi gratis via WhatsApp.',
     },
-    nav: { sim: 'Simulasi', work: 'Portofolio', pricing: 'Harga', flow: 'Alur Kerja', faq: 'FAQ', chat: 'Chat WA' },
+    nav: { sim: 'Simulasi', work: 'Portofolio', pricing: 'Harga', flow: 'Alur Kerja', faq: 'FAQ', kelas: 'Kelas', chat: 'Chat WA' },
+    kelas: { badge: 'KELAS BARU', title: 'Kelas Vibe Coding Game Roblox', desc: 'Belajar bikin game Roblox pakai AI dari nol, untuk anak, remaja, dewasa, dan sekolah. Mulai Rp 75.000 per sesi.', cta: 'Lihat Kelas', terms: 'Syarat & Ketentuan Kelas' },
     waDefault: 'Halo ichanz.web.id, saya mau konsultasi pembuatan website',
     hero: {
       eyebrow: 'Menerima proyek baru',
@@ -130,7 +131,8 @@ export const T = {
       title: 'ichanz.web.id — Affordable Website Design from $30',
       desc: 'Clean, fast, responsive websites ready to go live, from about $30 (Rp 500,000) for small businesses, local brands and personal portfolios. Free consultation on WhatsApp.',
     },
-    nav: { sim: 'Simulator', work: 'Work', pricing: 'Pricing', flow: 'Process', faq: 'FAQ', chat: 'Chat WA' },
+    nav: { sim: 'Simulator', work: 'Work', pricing: 'Pricing', flow: 'Process', faq: 'FAQ', kelas: 'Classes', chat: 'Chat WA' },
+    kelas: { badge: 'NEW CLASS', title: 'Roblox Vibe Coding Class', desc: 'Learn to build Roblox games with AI from scratch. Taught in Indonesian, from Rp 75,000 per session.', cta: 'See Classes', terms: 'Class Terms' },
     waDefault: 'Hi ichanz.web.id, I would like to talk about building a website',
     hero: {
       eyebrow: 'Taking new projects',
