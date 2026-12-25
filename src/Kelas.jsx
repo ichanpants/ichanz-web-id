@@ -24,7 +24,6 @@ const USIA = [
 ]
 
 const TERMS_URL = '/kelas/syarat-ketentuan/'
-const GAME_URL = 'https://www.roblox.com/games/77837052467399'
 
 function PaketCard({ p }) {
   return (
@@ -127,27 +126,42 @@ function Banner() {
   )
 }
 
+const GAMES = [
+  {
+    name: 'Dumpling Run and Punch', url: 'https://www.roblox.com/games/77837052467399', img: '/game-dumpling.webp', fit: 'object-cover',
+    desc: 'Pukul biar makin kuat, lari biar makin cepat, kumpulkan dumpling lucu, lalu kabur dari monsternya.',
+    points: ['7 stage untuk dijelajahi', '42 dumpling untuk dikoleksi', 'Upgrade alat latihan dan bangun peternakan dumpling'],
+  },
+  {
+    name: '+1 Speed Gaming Laptop Escape', url: 'https://www.roblox.com/games/87256806510849', img: '/game-speed.webp', fit: 'object-contain',
+    desc: 'Kabur dari laptop gaming raksasa! Setiap tombol yang diinjak menambah +1 Speed.',
+    points: ['Lewati stage F1 sampai F12', 'Mantul di SPACEBAR, simpan progres dengan CTRL+C', 'Latihan, kumpulkan Wins, lalu rebirth'],
+  },
+]
+
 function Contoh() {
   return (
     <section className="pb-14 md:pb-20">
       <div className="max-w-4xl mx-auto px-4">
         <h2 className="text-2xl md:text-3xl font-extrabold text-head">Contoh Game Buatan Mentor</h2>
-        <article className="mt-6 bg-card border-2 border-navy hard-shadow rounded-2xl overflow-hidden grid md:grid-cols-2">
-          <a href={GAME_URL} target="_blank" rel="noopener noreferrer" aria-label="Buka Dumpling Run and Punch di Roblox">
-            <img src="/game-dumpling.webp" alt="Sampul game Dumpling Run and Punch" width="768" height="432" loading="lazy" className="w-full h-full object-cover" />
-          </a>
-          <div className="p-6">
-            <Tag className="bg-wa text-navy">BISA DIMAINKAN</Tag>
-            <h3 className="mt-3 text-xl font-extrabold text-head">Dumpling Run and Punch</h3>
-            <p className="mt-2 text-sm text-body">Pukul biar makin kuat, lari biar makin cepat, kumpulkan dumpling lucu, lalu kabur dari monsternya.</p>
-            <ul className="mt-3 space-y-1 text-sm text-muted">
-              <li>7 stage untuk dijelajahi</li>
-              <li>42 dumpling untuk dikoleksi</li>
-              <li>Upgrade alat latihan dan bangun peternakan dumpling</li>
-            </ul>
-            <a href={GAME_URL} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center justify-center bg-navy text-white font-bold px-6 py-3 rounded-xl">Mainkan di Roblox →</a>
-          </div>
-        </article>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          {GAMES.map((g) => (
+            <article key={g.url} className="bg-card border-2 border-navy hard-shadow rounded-2xl overflow-hidden flex flex-col">
+              <a href={g.url} target="_blank" rel="noopener noreferrer" aria-label={'Buka ' + g.name + ' di Roblox'} className="block bg-navy">
+                <img src={g.img} alt={'Sampul game ' + g.name} loading="lazy" className={'w-full aspect-video ' + g.fit} />
+              </a>
+              <div className="p-6 flex flex-col flex-1">
+                <Tag className="self-start bg-wa text-navy">BISA DIMAINKAN</Tag>
+                <h3 className="mt-3 text-xl font-extrabold text-head">{g.name}</h3>
+                <p className="mt-2 text-sm text-body">{g.desc}</p>
+                <ul className="mt-3 space-y-1 text-sm text-muted flex-1">
+                  {g.points.map((x) => <li key={x}>{x}</li>)}
+                </ul>
+                <a href={g.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center justify-center bg-navy text-white font-bold px-6 py-3 rounded-xl">Mainkan di Roblox →</a>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )
