@@ -862,8 +862,22 @@ function useVisitors() {
   return n
 }
 
+// Diisi saat deploy dari Cloudflare Web Analytics (scripts/countries.mjs)
+function useCountries() {
+  const [list, setList] = useState([])
+  useEffect(() => {
+    fetch('/countries.json')
+      .then((r) => r.json())
+      .then((d) => setList(Object.keys(d).filter((c) => /^[A-Z]{2}$/.test(c)).sort((a, b) => d[b] - d[a])))
+      .catch(() => {})
+  }, [])
+  return list
+}
+
 function Footer({ t, lang }) {
   const visitors = useVisitors()
+  const countries = useCountries()
+  const names = new Intl.DisplayNames([lang], { type: 'region' })
   return (
     <footer className="bg-navy border-t border-white/10 text-white/80 text-sm">
       <div className="max-w-6xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
@@ -901,6 +915,17 @@ function Footer({ t, lang }) {
         <div className="border-t border-white/10 py-3 text-center font-mono text-xs text-white/60">
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-wa mr-2 align-middle" aria-hidden="true" />
           {t.footer.visitors}: <span className="text-white font-bold">{visitors.toLocaleString(lang === 'id' ? 'id-ID' : 'en-US')}</span>
+          {countries.length > 0 && (
+            <>
+              <span className="mx-2" aria-hidden="true">•</span>
+              <span className="text-white font-bold">{countries.length}</span> {t.footer.countries}
+              <div className="mt-2 mx-auto max-w-xl px-4 flex flex-wrap justify-center gap-1.5">
+                {countries.map((cc) => (
+                  <img key={cc} src={`https://flagcdn.com/w40/${cc.toLowerCase()}.png`} alt={names.of(cc)} title={names.of(cc)} width="28" height="20" loading="lazy" className="h-5 w-7 rounded-sm object-cover ring-1 ring-white/20" />
+                ))}
+              </div>
+            </>
+          )}
         </div>
       )}
     </footer>
