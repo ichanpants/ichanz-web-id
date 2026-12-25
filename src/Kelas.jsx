@@ -133,7 +133,7 @@ const GAMES = [
     points: ['7 stage untuk dijelajahi', '42 dumpling untuk dikoleksi', 'Upgrade alat latihan dan bangun peternakan dumpling'],
   },
   {
-    name: '+1 Speed Gaming Laptop Escape', url: 'https://www.roblox.com/games/87256806510849', img: '/game-speed.webp', fit: 'object-contain',
+    name: '+1 Speed Gaming Laptop Escape', url: 'https://www.roblox.com/games/87256806510849', img: '/game-speed.webp', fit: 'object-cover',
     desc: 'Kabur dari laptop gaming raksasa! Setiap tombol yang diinjak menambah +1 Speed.',
     points: ['Lewati stage F1 sampai F12', 'Mantul di SPACEBAR, simpan progres dengan CTRL+C', 'Latihan, kumpulkan Wins, lalu rebirth'],
   },
