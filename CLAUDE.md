@@ -131,3 +131,4 @@ Catatan untuk maskot: jika background gambar maskot belum transparan, samakan wa
 - **Kelas Vibe Coding Roblox**: `/kelas/` dan `/kelas/syarat-ketentuan/` (Vite multi-page, komponen di `src/Kelas.jsx`, bahasa Indonesia saja). Claude hanya untuk 18+, jadi materi anak/remaja tidak boleh mengarahkan mereka membuat akun Claude.
 - **Promo & tema Nataru** (`src/holiday.js`, `src/Xmas.jsx`) aktif sampai 10 Januari 2027 WIB lalu mati otomatis: Starter Rp 399.000, Bisnis & Web App diskon 10%.
 - Gambar hero: `public/duo-nataru.webp` (promo) / `public/duo.webp` (normal), banner kelas `public/banner-nataru.webp`, dibuat di Gemini. Halaman kelas menampilkan game Roblox mentor (place 77837052467399 dan 87256806510849, daftar `GAMES` di `src/Kelas.jsx`).
+- **Analytics**: Cloudflare Web Analytics (negara, sumber, halaman) lewat snippet manual di ketiga file HTML; DNS tidak di-proxy sehingga injeksi otomatis tidak jalan. Halaman baru harus ikut dipasangi snippet.
