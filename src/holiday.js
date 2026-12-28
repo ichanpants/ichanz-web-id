@@ -23,6 +23,26 @@ export const HOLIDAY = {
       { price: 'Diskon 10%', alt: 'Dari harga penawaran', msg: 'Halo ichanz.web.id, saya punya ide web app dan mau pakai Promo Nataru diskon 10%.' },
     ],
   },
+  fr: {
+    until: 'Valable jusqu’au 10 janvier 2027',
+    banner: 'Offre de fêtes : site web dès 24 $ (au lieu de 30 $)',
+    h1b: 'À partir de 24 $.',
+    stat: ['24 $', 'offre de fêtes, ≈ 399 000 Rp'],
+    webFrom: 'Offre de fêtes dès 24 $',
+    bubbles: [
+      'Joyeux Noël ! 🎄 Paix et joie à vous.',
+      'Bonne année 2027 ! 🎉 Mettez votre activité en ligne.',
+      'Offre de fêtes : site web dès 24 $, jusqu’au 10 janvier !',
+      'Nouveau : créez des jeux Roblox avec l’IA dans notre cours ! 🎮',
+    ],
+    badge: 'OFFRE DE FÊTES',
+    note: 'Offre de Noël et du Nouvel An pour les commandes passées jusqu’au 10 janvier 2027 (UTC+7). Starter dès 24 $ ≈ 399 000 Rp. Formules Business et Web App : -10 % sur le devis.',
+    plans: [
+      { price: 'Dès 24 $', was: '30 $', alt: '≈ 399 000 Rp', msg: 'Bonjour ichanz.web.id, je voudrais profiter de l’offre de fêtes pour la formule Starter (dès 24 $ US). Pouvons-nous en parler ?' },
+      { price: '-10 %', alt: 'Sur votre devis', msg: 'Bonjour ichanz.web.id, je voudrais un devis Business avec la remise de fêtes de 10 %.' },
+      { price: '-10 %', alt: 'Sur votre devis', msg: 'Bonjour ichanz.web.id, j’ai une idée d’application web et je voudrais la remise de fêtes de 10 %.' },
+    ],
+  },
   en: {
     until: 'Valid until January 10, 2027',
     banner: 'Holiday offer: websites from $24 (normally $30)',

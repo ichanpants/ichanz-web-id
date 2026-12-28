@@ -1,7 +1,11 @@
+import { fr } from './i18n-fr.js'
+
 export const WA_NUMBER = '6281252777143'
 export const WA_DISPLAY = '081-252-777-143'
 
 export const T = {
+  fr,
+
   id: {
     meta: {
       title: 'ichanz.web.id — Jasa Pembuatan Website Mulai Rp 500 Ribu',

@@ -55,6 +55,28 @@ function FlagEN() {
   )
 }
 
+function FlagFR() {
+  return (
+    <svg viewBox="0 0 30 20" className="w-5 h-[14px] rounded-[2px] ring-1 ring-black/15" aria-hidden="true">
+      <path fill="#0055A4" d="M0 0h10v20H0z" /><path fill="#fff" d="M10 0h10v20H10z" /><path fill="#EF4135" d="M20 0h10v20H20z" />
+    </svg>
+  )
+}
+
+const LANGS = { id: ['ID', FlagID, 'Bahasa Indonesia', 'id-ID'], en: ['EN', FlagEN, 'English', 'en-US'], fr: ['FR', FlagFR, 'Français', 'fr-FR'] }
+
+function LangSelect({ label, lang, setLang }) {
+  const [code, Flag] = LANGS[lang]
+  return (
+    <label className="relative h-10 sm:h-11 inline-flex items-center gap-1.5 rounded-lg border border-line px-2.5 font-mono text-xs font-bold text-head cursor-pointer focus-within:border-tech">
+      <Flag /><span className="hidden min-[400px]:inline">{code}</span><span aria-hidden="true" className="text-muted">▾</span>
+      <select value={lang} onChange={(e) => setLang(e.target.value)} aria-label={label} className="absolute inset-0 w-full opacity-0 cursor-pointer bg-card text-head">
+        {Object.entries(LANGS).map(([k, v]) => <option key={k} value={k}>{v[2]}</option>)}
+      </select>
+    </label>
+  )
+}
+
 function Navbar({ t, lang, setLang, dark, setDark, sub }) {
   const home = sub ? '/' : ''
   const links = [
@@ -80,20 +102,7 @@ function Navbar({ t, lang, setLang, dark, setDark, sub }) {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          {!sub && <button
-            type="button"
-            onClick={() => setLang(lang === 'id' ? 'en' : 'id')}
-            aria-label={t.ui.lang}
-            className="h-9 px-2.5 inline-flex items-center rounded-lg border border-line font-mono text-xs font-bold text-head hover:bg-alt transition-colors"
-          >
-            <span className={'inline-flex items-center gap-1 ' + (lang === 'id' ? 'text-accent' : 'opacity-50 grayscale')}>
-              <FlagID /><span className="hidden min-[400px]:inline">ID</span>
-            </span>
-            <span className="mx-1.5 opacity-40">/</span>
-            <span className={'inline-flex items-center gap-1 ' + (lang === 'en' ? 'text-accent' : 'opacity-50 grayscale')}>
-              <FlagEN /><span className="hidden min-[400px]:inline">EN</span>
-            </span>
-          </button>}
+          {!sub && <LangSelect label={t.ui.lang} lang={lang} setLang={setLang} />}
           <button type="button" onClick={() => setDark(!dark)} aria-label={t.ui.theme} className={iconBtn}>
             {dark ? <SunIcon /> : <MoonIcon />}
           </button>
@@ -914,7 +923,7 @@ function Footer({ t, lang }) {
       {visitors !== null && (
         <div className="border-t border-white/10 py-3 text-center font-mono text-xs text-white/60">
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-wa mr-2 align-middle" aria-hidden="true" />
-          {t.footer.visitors}: <span className="text-white font-bold">{visitors.toLocaleString(lang === 'id' ? 'id-ID' : 'en-US')}</span>
+          {t.footer.visitors}: <span className="text-white font-bold">{visitors.toLocaleString(LANGS[lang][3])}</span>
           {countries.length > 0 && (
             <>
               <span className="mx-2" aria-hidden="true">•</span>
@@ -947,9 +956,11 @@ function FloatingWA({ t }) {
 }
 
 const initialLang = () => {
-  const s = localStorage.getItem('lang')
-  if (s === 'id' || s === 'en') return s
-  return (navigator.language || 'id').toLowerCase().startsWith('id') ? 'id' : 'en'
+  // ?lang=fr bisa dipakai untuk membagikan link dalam bahasa tertentu
+  const s = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang')
+  if (s in LANGS) return s
+  const nav = (navigator.language || 'id').slice(0, 2).toLowerCase()
+  return nav in LANGS ? nav : 'en'
 }
 const initialDark = () => document.documentElement.classList.contains('dark')
 
