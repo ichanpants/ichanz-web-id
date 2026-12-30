@@ -128,7 +128,7 @@ export const T = {
       msg: (n, ty, o) => `Halo ichanz.web.id, saya mencoba simulasi website.\nNama usaha: ${n}\nJenis: ${ty}\nLogo: ${o.logo}\nWarna: ${o.color}\nGaya huruf: ${o.font}\nTata letak: ${o.layout}, ${o.shape}, tema ${o.theme}\nFitur: ${o.features || '-'}\nBoleh dibantu wujudkan?`,
       types: [{"label":"Kuliner","tag":"Enak, fresh, dan siap diantar ke rumahmu.","items":["Menu Favorit","Pesan Antar","Catering & Acara"],"cta":"Pesan Sekarang"},{"label":"Fashion","tag":"Tampil pede dengan koleksi yang pas buat kamu.","items":["Koleksi Terbaru","Custom Order","Panduan Ukuran"],"cta":"Lihat Koleksi"},{"label":"Jasa","tag":"Dikerjakan rapi, tepat waktu, harga jelas.","items":["Daftar Layanan","Harga Transparan","Booking Online"],"cta":"Booking Sekarang"},{"label":"Personal Brand","tag":"Kenalan, lihat karya, lalu ngobrol bareng.","items":["Tentang Saya","Karya Pilihan","Kolaborasi"],"cta":"Hubungi Saya"},{"label":"Toko Online","tag":"Belanja gampang, langsung chat penjual.","items":["Katalog Produk","Promo Minggu Ini","Cara Pesan"],"cta":"Belanja Sekarang"}],
     },
-    ui: { theme: 'Ganti tema', lang: 'Ganti bahasa', waLabel: 'Chat WhatsApp ichanz.web.id' },
+    ui: { skip: 'Ketuk untuk lewati', theme: 'Ganti tema', lang: 'Ganti bahasa', waLabel: 'Chat WhatsApp ichanz.web.id' },
   },
 
   en: {
@@ -253,6 +253,6 @@ export const T = {
       msg: (n, ty, o) => `Hi ichanz.web.id, I tried the website simulator.\nBusiness: ${n}\nType: ${ty}\nLogo: ${o.logo}\nColor: ${o.color}\nFont: ${o.font}\nLayout: ${o.layout}, ${o.shape}, ${o.theme} theme\nFeatures: ${o.features || '-'}\nCan you help build it?`,
       types: [{"label":"Food & Drinks","tag":"Fresh, tasty, and delivered to your door.","items":["Favorite Menu","Delivery","Catering & Events"],"cta":"Order Now"},{"label":"Fashion","tag":"Look your best with pieces made for you.","items":["New Collection","Custom Orders","Size Guide"],"cta":"View Collection"},{"label":"Services","tag":"Done neatly, on time, with clear pricing.","items":["Service List","Clear Pricing","Online Booking"],"cta":"Book Now"},{"label":"Personal Brand","tag":"Meet me, see my work, then let us talk.","items":["About Me","Selected Work","Collaborate"],"cta":"Contact Me"},{"label":"Online Shop","tag":"Easy shopping, chat the seller directly.","items":["Product Catalog","This Week Deals","How to Order"],"cta":"Shop Now"}],
     },
-    ui: { theme: 'Toggle theme', lang: 'Switch language', waLabel: 'Chat with ichanz.web.id on WhatsApp' },
+    ui: { skip: 'Tap to skip', theme: 'Toggle theme', lang: 'Switch language', waLabel: 'Chat with ichanz.web.id on WhatsApp' },
   },
 }

@@ -107,3 +107,34 @@ body { @apply font-sans text-body bg-page overflow-x-hidden antialiased; transit
   .mascot-bob { animation: bob 3.2s ease-in-out infinite; }
   .pop-in { animation: popin .45s ease-out; }
 }
+
+/* Ilustrasi */
+.step-card img, .game-thumb { transition: transform .35s ease; }
+.step-card:hover img { transform: scale(1.06) rotate(-1deg); }
+.game-thumb:hover { transform: translateY(-4px); }
+
+/* Animasi pembuka */
+.intro { position: fixed; inset: 0; z-index: 100; cursor: pointer; color: #fff; }
+.intro-tiles { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(8, 1fr); }
+.intro-tiles i { background: #163A6B; margin: -.5px; }
+@media (min-width: 768px) { .intro-tiles { grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(5, 1fr); } }
+.intro-stage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 16px; }
+.intro-photo { width: min(58vw, 270px); border-radius: 32px; overflow: hidden; background: #E9EFF8; border: 3px solid #fff; box-shadow: 10px 10px 0 #2271B1; animation: intro-drop .75s cubic-bezier(.2, 1.5, .4, 1) both; }
+.intro-photo img { display: block; width: 100%; height: auto; }
+.intro-name { font-family: var(--font-mono); font-weight: 700; font-size: clamp(22px, 6.5vw, 38px); white-space: nowrap; }
+.intro-name b { color: #25D366; }
+.intro-name span { display: inline-block; animation: intro-char .3s ease-out both; }
+.intro-name em { display: inline-block; width: .5em; height: 1em; margin-left: .15em; vertical-align: -.12em; background: #25D366; animation: intro-blink .6s steps(1) infinite; }
+.intro-bar { width: min(58vw, 270px); height: 8px; border-radius: 9px; background: rgba(255, 255, 255, .18); overflow: hidden; }
+.intro-bar i { display: block; height: 100%; border-radius: 9px; background: #25D366; transform-origin: left; animation: intro-load 1.7s cubic-bezier(.6, 0, .3, 1) both; }
+.intro small { opacity: .7; font-size: 12px; }
+.intro:not(.intro-out) { background: #163A6B; }
+.intro-out { pointer-events: none; }
+.intro-out .intro-stage { animation: intro-leave .3s ease-in both; }
+.intro-out .intro-tiles i { animation: intro-tile .38s ease-in var(--d) both; }
+@keyframes intro-drop { from { opacity: 0; transform: translateY(-70px) scale(.7) rotate(-8deg) } }
+@keyframes intro-char { from { opacity: 0; transform: translateY(.6em) } }
+@keyframes intro-blink { 50% { opacity: 0 } }
+@keyframes intro-load { from { transform: scaleX(0) } }
+@keyframes intro-leave { to { opacity: 0; transform: scale(1.12) } }
+@keyframes intro-tile { to { opacity: 0; transform: scale(.2) rotate(25deg) } }

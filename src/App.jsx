@@ -3,6 +3,7 @@ import { T, WA_DISPLAY } from './i18n.js'
 import { wa, WaIcon, Tag } from './ui.jsx'
 import { HOLIDAY, isHoliday } from './holiday.js'
 import { Lights, Snow, Bubble } from './Xmas.jsx'
+import Intro from './Intro.jsx'
 import { KelasPage, TermsPage } from './Kelas.jsx'
 
 const PORTFOLIO = [
@@ -754,7 +755,14 @@ function KelasTeaser({ t }) {
             <h2 className="mt-3 text-2xl md:text-3xl font-extrabold text-head">{k.title}</h2>
             <p className="mt-2 text-muted">{k.desc}</p>
           </div>
-          <a href="/kelas/" className="inline-flex items-center justify-center bg-navy text-white font-bold px-6 py-3.5 rounded-xl">{k.cta} →</a>
+          <div className="md:w-[46%] flex flex-col gap-4">
+            <a href="/kelas/" tabIndex={-1} aria-hidden="true" className="grid grid-cols-3 gap-2">
+              {['dumpling', 'speed', 'hospital'].map((g) => (
+                <img key={g} src={`/game-${g}.webp`} alt="" width="768" height="432" loading="lazy" className="game-thumb w-full aspect-square sm:aspect-video object-cover rounded-lg border border-line" />
+              ))}
+            </a>
+            <a href="/kelas/" className="inline-flex items-center justify-center bg-navy text-white font-bold px-6 py-3.5 rounded-xl">{k.cta} →</a>
+          </div>
         </div>
       </div>
     </section>
@@ -768,10 +776,15 @@ function Workflow({ t }) {
         <SectionHead label={t.flow.label} title={t.flow.title} />
         <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {t.flow.steps.map(([title, d], i) => (
-            <li key={title} className="bg-card rounded-2xl p-6 border border-line">
-              <span className="font-mono text-4xl font-bold text-accent/40 leading-none">0{i + 1}</span>
-              <h3 className="mt-3 text-lg font-extrabold text-head">{title}</h3>
-              <p className="mt-2 text-sm text-muted leading-relaxed">{d}</p>
+            <li key={title} className="step-card bg-card rounded-2xl border border-line overflow-hidden">
+              <div className="relative bg-panel overflow-hidden">
+                <img src={`/step-${i + 1}.webp`} alt="" width="512" height="512" loading="lazy" className="w-full aspect-[4/3] sm:aspect-square object-contain" />
+                <span className="absolute top-3 left-3 bg-navy text-white font-mono text-sm font-bold rounded-md px-2 py-1">0{i + 1}</span>
+              </div>
+              <div className="p-5">
+                <h3 className="text-lg font-extrabold text-head">{title}</h3>
+                <p className="mt-2 text-sm text-muted leading-relaxed">{d}</p>
+              </div>
             </li>
           ))}
         </ol>
@@ -784,8 +797,11 @@ function FAQ({ t }) {
   const [open, setOpen] = useState(0)
   return (
     <section id="faq" className="py-14 md:py-20">
-      <div className="max-w-3xl mx-auto px-4">
-        <SectionHead label={t.faq.label} title={t.faq.title} />
+      <div className="max-w-6xl mx-auto px-4 lg:grid lg:grid-cols-[340px_1fr] lg:gap-12 lg:items-start">
+        <div className="lg:sticky lg:top-24">
+          <SectionHead label={t.faq.label} title={t.faq.title} />
+          <img src="/faq.webp" alt="" width="640" height="640" loading="lazy" className="w-44 lg:w-full mx-auto -mt-2 mb-6 rounded-3xl bg-panel border-2 border-navy" />
+        </div>
         <div className="space-y-3">
           {t.faq.items.map(([q, a], i) => {
             const isOpen = open === i
@@ -989,6 +1005,7 @@ export default function App() {
 
   return (
     <div className="overflow-x-hidden">
+      {!sub && <Intro img={promo ? '/duo-nataru.webp' : '/duo.webp'} skip={t.ui.skip} />}
       <Navbar t={t} lang={lang} setLang={setLang} dark={dark} setDark={setDark} sub={sub} />
       <main>
         {PAGE === 'kelas' && <KelasPage />}

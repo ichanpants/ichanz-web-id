@@ -139,5 +139,5 @@ export const fr = {
       { label: 'Boutique en ligne', tag: 'Achetez facilement, discutez avec le vendeur.', items: ['Catalogue', 'Offres de la semaine', 'Comment commander'], cta: 'Acheter' },
     ],
   },
-  ui: { theme: 'Changer de thème', lang: 'Changer de langue', waLabel: 'Écrire à ichanz.web.id sur WhatsApp' },
+  ui: { skip: 'Touchez pour passer', theme: 'Changer de thème', lang: 'Changer de langue', waLabel: 'Écrire à ichanz.web.id sur WhatsApp' },
 }
