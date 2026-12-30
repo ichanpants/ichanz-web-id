@@ -15,7 +15,7 @@ const PAKET = [
     msg: 'Halo ichanz.web.id, saya (18+) tertarik Kelas Vibe Coding paket Pro Intensif (mulai Rp 250.000/sesi, privat). Boleh tanya jadwalnya?',
   },
 ]
-const WORKSHOP_MSG = 'Halo ichanz.web.id, saya mau tanya Workshop Vibe Coding Roblox untuk SMK/sekolah (mulai Rp 750.000).'
+const WORKSHOP_MSG = 'Halo ichanz.web.id, saya mau tanya Workshop Vibe Coding Roblox untuk SMA/SMK/sekolah (mulai Rp 500.000, negotiable).'
 
 const USIA = [
   ['< 13 tahun', 'Daftar lewat orang tua/wali. Praktik mandiri memakai Roblox Assistant (gratis di Roblox Studio). Tidak memakai akun AI eksternal.'],
@@ -61,7 +61,7 @@ function Daftar() {
           <select value={paket} onChange={(e) => setPaket(e.target.value)} className="mt-2 w-full h-11 px-3 rounded-lg border border-line bg-card text-head font-medium">
             <option value="Starter">Starter · Alat Gratis</option>
             <option value="Pro Intensif (18+)">Pro Intensif (18+)</option>
-            <option value="Workshop SMK/Sekolah">Workshop SMK / Sekolah</option>
+            <option value="Workshop SMA/SMK/Sekolah">Workshop SMA / SMK / Sekolah</option>
           </select>
         </label>
         <label className="mt-4 flex gap-3 items-start text-sm text-body cursor-pointer">
@@ -186,9 +186,9 @@ export function KelasPage() {
             {PAKET.map((p) => <PaketCard key={p.name} p={p} />)}
             <article className="md:col-span-2 bg-card rounded-2xl border-2 border-line p-6 flex flex-col md:flex-row md:items-center gap-4">
               <div className="flex-1">
-                <h3 className="text-xl font-extrabold text-head">Workshop SMK / Sekolah</h3>
-                <p className="mt-1 text-sm text-muted">Guru tamu &amp; praktik bareng • 3–4 jam</p>
-                <p className="mt-2 text-2xl font-extrabold text-head"><span className="text-sm font-semibold text-muted">Mulai </span>Rp 750.000</p>
+                <h3 className="text-xl font-extrabold text-head">Workshop SMA / SMK / Sekolah</h3>
+                <p className="mt-1 text-sm text-muted">Guru tamu &amp; praktik bareng • 3–4 jam • Jadwal didiskusikan bareng</p>
+                <p className="mt-2 text-2xl font-extrabold text-head"><span className="text-sm font-semibold text-muted">Mulai </span>Rp 500.000 <span className="text-sm font-semibold text-muted">(negotiable)</span></p>
               </div>
               <a href={wa(WORKSHOP_MSG)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-dark text-navy font-bold px-6 py-3 rounded-xl">
                 <WaIcon className="w-4 h-4" /> Undang ke Sekolah

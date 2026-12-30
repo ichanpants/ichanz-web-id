@@ -3,7 +3,7 @@ import { T, WA_DISPLAY } from './i18n.js'
 import { wa, WaIcon, Tag } from './ui.jsx'
 import { HOLIDAY, isHoliday } from './holiday.js'
 import { Lights, Snow, Bubble } from './Xmas.jsx'
-import Intro from './Intro.jsx'
+import Intro, { usePageWipe } from './Intro.jsx'
 import { KelasPage, TermsPage } from './Kelas.jsx'
 
 const PORTFOLIO = [
@@ -183,7 +183,7 @@ function Hero({ t, promo }) {
 
         <div className={'relative max-w-md w-full mx-auto lg:max-w-none' + (promo ? ' pt-[92px]' : '')}>
           {promo && <Bubble messages={promo.bubbles} />}
-          <div className="relative rounded-3xl bg-panel border-2 border-navy hard-shadow overflow-hidden">
+          <div data-hero-card className="relative rounded-3xl bg-panel border-2 border-navy hard-shadow overflow-hidden">
             <div className="absolute inset-0 dot-grid opacity-70" aria-hidden="true" />
             <div className={'relative' + (promo ? ' mascot-bob' : '')}>
               <img
@@ -987,6 +987,7 @@ export default function App() {
   const [lang, setLang] = useState(initialLang)
   const [dark, setDark] = useState(initialDark)
   const sub = PAGE !== 'home'
+  usePageWipe()
   const t = T[sub ? 'id' : lang]
   const promo = !sub && isHoliday() ? HOLIDAY[lang] : null
 
@@ -1005,7 +1006,7 @@ export default function App() {
 
   return (
     <div className="overflow-x-hidden">
-      {!sub && <Intro img={promo ? '/duo-nataru.webp' : '/duo.webp'} skip={t.ui.skip} />}
+      {PAGE !== 'terms' && <Intro kind={PAGE} img={promo ? '/duo-nataru.webp' : '/duo.webp'} skip={t.ui.skip} />}
       <Navbar t={t} lang={lang} setLang={setLang} dark={dark} setDark={setDark} sub={sub} />
       <main>
         {PAGE === 'kelas' && <KelasPage />}
