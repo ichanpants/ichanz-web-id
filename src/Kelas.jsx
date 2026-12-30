@@ -137,14 +137,20 @@ const GAMES = [
     desc: 'Kabur dari laptop gaming raksasa! Setiap tombol yang diinjak menambah +1 Speed.',
     points: ['Lewati stage F1 sampai F12', 'Mantul di SPACEBAR, simpan progres dengan CTRL+C', 'Latihan, kumpulkan Wins, lalu rebirth'],
   },
+  {
+    name: 'Hungry Hospital: Night Shift', url: 'https://www.roblox.com/games/101574193477642', img: '/game-hospital.webp', fit: 'object-cover',
+    desc: 'Jaga shift malam di rumah sakit yang hidup dan lapar. Cek KTP pasien, pantau CCTV, lalu segel hantu yang menyamar.',
+    points: ['6 hantu dengan cara berburu berbeda', '5 pekerjaan, dari dokter sampai satpam', 'Main sendiri atau bareng teman'],
+    warn: 'Game horor: ada jumpscare, suara keras, dan lampu berkedip.',
+  },
 ]
 
 function Contoh() {
   return (
     <section className="pb-14 md:pb-20">
-      <div className="max-w-4xl mx-auto px-4">
+      <div className="max-w-6xl mx-auto px-4">
         <h2 className="text-2xl md:text-3xl font-extrabold text-head">Contoh Game Buatan Mentor</h2>
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
+        <div className="mt-6 grid gap-6 lg:grid-cols-3">
           {GAMES.map((g) => (
             <article key={g.url} className="bg-card border-2 border-navy hard-shadow rounded-2xl overflow-hidden flex flex-col">
               <a href={g.url} target="_blank" rel="noopener noreferrer" aria-label={'Buka ' + g.name + ' di Roblox'} className="block bg-navy">
@@ -157,6 +163,7 @@ function Contoh() {
                 <ul className="mt-3 space-y-1 text-sm text-muted flex-1">
                   {g.points.map((x) => <li key={x}>{x}</li>)}
                 </ul>
+                {g.warn && <p className="mt-3 text-xs font-semibold text-body">⚠️ {g.warn}</p>}
                 <a href={g.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center justify-center bg-navy text-white font-bold px-6 py-3 rounded-xl">Mainkan di Roblox →</a>
               </div>
             </article>
