@@ -27,7 +27,7 @@ export const T = {
       webTag: 'JASA', webTitle: 'Buat Website', webFrom: 'Mulai Rp 500 ribu', classTag: 'BARU', classTitle: 'Kelas Game Roblox', classFrom: 'Mulai Rp 75 ribu / sesi',
       tag: 'MOBILE READY',
       stats: [
-        ['5', 'website nyata sudah online'],
+        ['6', 'website nyata sudah online'],
         ['2–4', 'hari kerja, paket Starter'],
         ['Rp 500rb', '≈ USD 30, harga mulai'],
       ],
@@ -45,6 +45,7 @@ export const T = {
         { label: 'Platform Simulasi', desc: 'Platform simulasi tes bahasa Inggris untuk latihan Listening, Structure, dan Reading.' },
         { label: 'Toko Kue Online', desc: 'Katalog kue, cookies, dan hampers rumahan dengan keranjang pesanan yang langsung terkirim ke WhatsApp.' },
         { label: 'Booking Rental Mobil', desc: 'Sistem booking rental mobil lepas kunci dan dengan sopir di Jember & Bondowoso, lengkap dengan pilihan armada.' },
+        { label: 'Game Web Multiplayer', desc: 'Game mabar mengurus laundry kiloan di browser: mode cerita, mabar online, dan peringkat, untuk 1 sampai 4 pemain.' },
       ],
     },
     pricing: {
@@ -152,7 +153,7 @@ export const T = {
       webTag: 'SERVICE', webTitle: 'Get a Website', webFrom: 'From $30', classTag: 'NEW', classTitle: 'Roblox Game Class', classFrom: 'From Rp 75,000 / session',
       tag: 'MOBILE READY',
       stats: [
-        ['5', 'real websites already live'],
+        ['6', 'real websites already live'],
         ['2–4', 'working days, Starter plan'],
         ['$30', '≈ Rp 500,000, starting price'],
       ],
@@ -170,6 +171,7 @@ export const T = {
         { label: 'Simulation Platform', desc: 'An English test simulation platform for Listening, Structure and Reading practice.' },
         { label: 'Online Bakery Shop', desc: 'A catalog of homemade cakes, cookies, and hampers with an order cart that sends straight to WhatsApp.' },
         { label: 'Car Rental Booking', desc: 'A booking system for self-drive and chauffeured car rental in Jember & Bondowoso, with a fleet picker.' },
+        { label: 'Multiplayer Web Game', desc: 'A co-op laundry shop game in the browser with a story mode, online play, and leaderboards, for 1 to 4 players.' },
       ],
     },
     pricing: {

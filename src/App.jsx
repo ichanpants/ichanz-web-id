@@ -4,6 +4,7 @@ import { wa, WaIcon, Tag } from './ui.jsx'
 import { HOLIDAY, isHoliday } from './holiday.js'
 import { Lights, Snow, Bubble } from './Xmas.jsx'
 import Intro, { usePageWipe } from './Intro.jsx'
+import { NEWS } from './news.js'
 import { KelasPage, TermsPage } from './Kelas.jsx'
 
 const PORTFOLIO = [
@@ -12,6 +13,7 @@ const PORTFOLIO = [
   { domain: 'bluecourse.web.id', url: 'https://bluecourse.web.id', img: '/portfolio-bluecourse-full.webp' },
   { domain: 'rahmabakery.my.id', url: 'https://rahmabakery.my.id', img: '/portfolio-rahmabakery-full.webp' },
   { domain: 'bmjtransindo.biz.id', url: 'https://bmjtransindo.biz.id', img: '/portfolio-bmjtransindo-full.webp' },
+  { domain: 'Laundry Kiloan', url: 'https://laundry-kiloan.vercel.app', img: '/portfolio-laundrykiloan-full.webp' },
 ]
 
 const SunIcon = () => (
@@ -218,6 +220,33 @@ function Hero({ t, promo }) {
             </a>
           </div>
         </div>
+      </div>
+    </section>
+  )
+}
+
+function News({ lang }) {
+  if (!NEWS) return null
+  const n = NEWS[lang]
+  return (
+    <section id="kabar" className="pt-8 pb-12 md:pb-16">
+      <div className="max-w-6xl mx-auto px-4">
+        <article className="rounded-2xl border-2 border-navy bg-card hard-shadow overflow-hidden md:grid md:grid-cols-[1.1fr_1fr] md:items-stretch">
+          <a href={NEWS.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className="block overflow-hidden bg-panel">
+            <img src={NEWS.img} alt={n.alt} width="960" height="600" loading="lazy" className="game-thumb w-full h-full aspect-[8/5] object-cover" />
+          </a>
+          <div className="p-5 md:p-8 flex flex-col justify-center items-start">
+            <p className="flex items-center gap-2">
+              <Tag className="bg-navy text-white">{n.tag}</Tag>
+              <span className="font-mono text-xs font-bold text-accent">{n.date}</span>
+            </p>
+            <h2 className="mt-3 text-2xl md:text-3xl font-extrabold text-head leading-tight">{n.title}</h2>
+            <p className="mt-3 text-muted leading-relaxed">{n.desc}</p>
+            <a href={NEWS.url} target="_blank" rel="noopener noreferrer" className="mt-5 w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-navy text-white font-bold px-6 py-3.5 rounded-xl">
+              🎮 {n.cta} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
       </div>
     </section>
   )
@@ -1014,6 +1043,7 @@ export default function App() {
         {PAGE === 'home' && (
           <>
             <Hero t={t} promo={promo} />
+            <News lang={lang} />
             <Portfolio t={t} />
             <Simulator t={t} />
             <Pricing t={t} promo={promo} />

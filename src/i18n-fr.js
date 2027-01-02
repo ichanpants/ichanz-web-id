@@ -19,7 +19,7 @@ export const fr = {
     webTag: 'SERVICE', webTitle: 'Créer un site', webFrom: 'À partir de 30 $', classTag: 'NOUVEAU', classTitle: 'Cours de jeux Roblox', classFrom: 'Dès 75 000 Rp la séance',
     tag: 'MOBILE READY',
     stats: [
-      ['5', 'vrais sites déjà en ligne'],
+      ['6', 'vrais sites déjà en ligne'],
       ['2–4', 'jours ouvrés, formule Starter'],
       ['30 $', '≈ 500 000 Rp, prix de départ'],
     ],
@@ -37,6 +37,7 @@ export const fr = {
       { label: 'Plateforme de simulation', desc: 'Des tests d’anglais simulés pour s’entraîner à l’écoute, à la grammaire et à la lecture.' },
       { label: 'Pâtisserie en ligne', desc: 'Un catalogue de gâteaux, biscuits et coffrets maison, avec un panier envoyé directement sur WhatsApp.' },
       { label: 'Location de voitures', desc: 'Réservation de voitures avec ou sans chauffeur à Jember et Bondowoso, avec choix du véhicule.' },
+      { label: 'Jeu web multijoueur', desc: 'Un jeu coopératif de laverie dans le navigateur : mode histoire, parties en ligne et classement, de 1 à 4 joueurs.' },
     ],
   },
   pricing: {
